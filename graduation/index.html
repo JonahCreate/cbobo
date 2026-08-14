@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C.bobo × 這就是品牌</title>
+<style>
+  :root {
+    color-scheme: light only;
+    --paper: #FDF8EA;
+    --paper-2: #F7EED2;
+    --card: #FFFFFF;
+    --ink: #2B2418;
+    --ink-2: #6B6048;
+    --ink-3: #7C715D;
+    --rule: #ECE0C0;
+    --rule-soft: #F3E9CB;
+    --accent: #D9A441;
+    --accent-2: #F5E7C0;
+    --accent-text: #946B1E;
+    --serif: "Songti TC","Songti SC","Noto Serif CJK TC","Source Han Serif TC","Source Han Serif TW","STSong","MingLiU","SimSun",Georgia,serif;
+    --sans: "PingFang TC","PingFang SC","Noto Sans CJK TC","Microsoft JhengHei","Helvetica Neue",Arial,sans-serif;
+    --col: 40rem;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.9;
+  }
+  .wrap { max-width: var(--col); margin: 0 auto; padding: 0 20px; }
+  p { margin-bottom: 16px; }
+  h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.5; color: var(--ink); }
+
+  /* ---- hero (①) ---- */
+  .hero {
+    background: var(--accent);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    padding: 72px 24px;
+    text-align: center;
+  }
+  .hero-inner { max-width: var(--col); margin: 0 auto; }
+  .hero h1 {
+    font-size: 26px;
+    line-height: 1.75;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+  .hero-date { font-size: 14px; color: var(--ink); letter-spacing: 0.5px; }
+
+  .skip-link { display: block; text-align: center; padding: 18px 24px; font-size: 14px; }
+  .skip-link a { color: var(--accent-text); text-decoration: none; border-bottom: 1px solid var(--accent-text); padding-bottom: 1px; }
+
+  /* ---- generic section rhythm ---- */
+  section.block { padding: 8px 0 48px; }
+  .divider { border: none; border-top: 1px solid var(--rule); margin: 48px 0; }
+  h2.section-title { font-size: 22px; margin-bottom: 8px; }
+  .lede { color: var(--ink-2); margin-bottom: 32px; }
+  h3.sub-title { font-size: 18px; margin: 40px 0 16px; padding-top: 8px; }
+
+  /* ---- low-mood card (deliberately NOT accent full-bleed — visually distinct from hero) ---- */
+  .lowmood-label { font-size: 12px; letter-spacing: 2px; color: var(--ink-3); margin-bottom: 10px; }
+  .lowmood-card {
+    background: var(--card);
+    border-left: 6px solid var(--accent);
+    padding: 28px 24px;
+    margin-bottom: 40px;
+  }
+  .lowmood-quote { font-family: var(--serif); font-size: 20px; margin-bottom: 6px; }
+  .lowmood-date { font-size: 13px; color: var(--ink-2); margin-bottom: 22px; }
+  .lowmood-stats { display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; }
+
+  /* ---- tool cards ---- */
+  details.tool-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  details.tool-card summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 16px 20px;
+    min-height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  details.tool-card summary::-webkit-details-marker { display: none; }
+  details.tool-card summary h4 { font-size: 16px; font-family: var(--sans); font-weight: 600; }
+  details.tool-card summary .chev { color: var(--accent-text); font-size: 14px; flex-shrink: 0; }
+  details.tool-card[open] summary .chev { transform: rotate(90deg); }
+  .details-body { padding: 4px 20px 22px; }
+  .steps { counter-reset: step; margin-bottom: 20px; }
+  .step { position: relative; padding-left: 34px; margin-bottom: 14px; }
+  .step::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute; left: 0; top: 0;
+    width: 24px; height: 24px;
+    background: var(--accent-2);
+    color: var(--accent-text);
+    border-radius: 50%;
+    font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .evidence {
+    background: var(--paper-2);
+    border-radius: 4px;
+    padding: 16px 18px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .evidence .ev-title { font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+  .evidence p:last-child { margin-bottom: 0; }
+
+  /* ---- story / stat cards ---- */
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .stat-eyebrow { font-size: 12px; letter-spacing: 2px; color: var(--ink-3); margin-bottom: 14px; }
+  .stat-quote { font-family: var(--serif); font-size: 17px; margin-bottom: 4px; }
+  .stat-sign { font-size: 13px; color: var(--ink-2); margin-bottom: 20px; }
+  .stat-row { display: flex; gap: 16px; align-items: baseline; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--rule-soft); }
+  .stat-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .stat-num { font-family: var(--serif); font-size: 22px; color: var(--accent-text); flex-shrink: 0; min-width: 2.2em; }
+  .stat-text { font-size: 15px; }
+  .contrast-pair { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--rule-soft); font-size: 14px; color: var(--ink-2); }
+
+  .group-label { font-size: 13px; color: var(--ink-3); margin: 32px 0 14px; font-weight: 600; }
+  .story-card { background: var(--card); border-radius: 6px; padding: 20px 22px; margin-bottom: 14px; border: 1px solid var(--rule); }
+  .story-title { font-weight: 600; font-size: 15px; margin-bottom: 10px; }
+  .story-card blockquote { border-left: 3px solid var(--accent); padding-left: 14px; margin: 10px 0; color: var(--ink-2); font-size: 14px; }
+  .story-card p { font-size: 14px; margin-bottom: 10px; }
+  .story-card p:last-child { margin-bottom: 0; }
+
+  .notmine-list { list-style: none; }
+  .notmine-list li { padding: 12px 0; border-bottom: 1px solid var(--rule-soft); font-size: 14px; color: var(--ink-2); }
+  .notmine-list li:last-child { border-bottom: none; }
+  .notmine-list blockquote { border-left: 3px solid var(--accent); padding-left: 12px; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
+
+  /* ---- checklist ---- */
+  .checklist { list-style: none; margin: 24px 0; }
+  .checklist li { border-bottom: 1px solid var(--rule-soft); }
+  .checklist label { display: flex; align-items: center; gap: 14px; padding: 14px 4px; min-height: 44px; font-size: 15px; cursor: pointer; }
+  .checklist input[type="checkbox"] { width: 24px; height: 24px; flex-shrink: 0; accent-color: var(--accent-text); }
+
+  /* ---- growth archive (③) ---- */
+  .byline { color: var(--ink-2); font-size: 14px; margin-bottom: 28px; }
+  .two-min { background: var(--paper-2); border-radius: 6px; padding: 16px 20px; font-size: 14px; color: var(--ink-2); margin-bottom: 32px; }
+  .two-min p { margin-bottom: 4px; }
+  .two-min p:last-child { margin-bottom: 0; }
+
+  .progress-line { margin: 20px 0 8px; }
+  .progress-period-label { font-size: 13px; font-weight: 700; color: var(--ink-3); margin: 24px 0 8px; }
+  .progress-row { display: flex; gap: 10px; padding: 7px 0; font-size: 14px; border-bottom: 1px solid var(--rule-soft); }
+  .progress-row:last-child { border-bottom: none; }
+  .mark { flex-shrink: 0; width: 1.4em; text-align: center; color: var(--accent-text); font-weight: 700; }
+  .progress-date { flex-shrink: 0; color: var(--ink-3); min-width: 5.4em; }
+  .shape-box { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 20px 22px; margin: 28px 0; font-size: 15px; }
+  .shape-box p:last-child { margin-bottom: 0; }
+
+  .period-nav { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 8px 0 28px; padding: 16px; background: var(--paper-2); border-radius: 6px; }
+  .period-nav a { font-size: 13px; color: var(--accent-text); text-decoration: none; border-bottom: 1px solid transparent; }
+  .period-nav a:hover, .period-nav a:focus { border-bottom-color: var(--accent-text); }
+
+  details.period {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    margin-bottom: 14px;
+    scroll-margin-top: 20px;
+  }
+  details.period summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 20px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  details.period summary::-webkit-details-marker { display: none; }
+  details.period summary .ph { flex: 1; }
+  details.period summary h4 { font-size: 17px; margin-bottom: 4px; }
+  details.period summary .p-range { font-size: 13px; color: var(--ink-3); font-weight: 400; font-family: var(--sans); }
+  details.period summary .chev { color: var(--accent-text); font-size: 14px; margin-top: 4px; flex-shrink: 0; }
+  details.period[open] summary .chev { transform: rotate(90deg); }
+  .period-body { padding: 0 22px 26px; }
+
+  .headline-card { background: var(--accent-2); border-radius: 6px; padding: 18px 20px; margin-bottom: 22px; }
+  .headline-card .hc-quote { font-family: var(--serif); font-size: 15px; margin-bottom: 10px; color: var(--ink); }
+  .headline-card .hc-growth { font-size: 14px; color: var(--ink-2); }
+  .headline-card .hc-label { font-size: 11px; letter-spacing: 1.5px; color: var(--accent-text); font-weight: 700; margin-bottom: 8px; }
+
+  .month-quote { border-left: 3px solid var(--accent); padding-left: 16px; margin: 18px 0 24px; }
+  .month-quote p { font-size: 16px; font-family: var(--serif); margin-bottom: 6px; }
+  .month-quote .mq-date { font-size: 13px; color: var(--ink-3); font-family: var(--sans); }
+
+  h5.period-h { font-size: 14px; letter-spacing: 1px; color: var(--ink-3); margin: 26px 0 10px; text-transform: none; }
+  .period-body p { font-size: 15px; margin-bottom: 14px; }
+
+  .archive-nav-links { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 32px; font-size: 14px; }
+  .archive-nav-links a { color: var(--accent-text); }
+
+  /* 原話在逐期紀錄裡獨立成塊時（原話→後果、前狀態→原話→新狀態兩種帶法） */
+  .period-body blockquote {
+    border-left: 3px solid var(--accent);
+    padding-left: 16px;
+    margin: 14px 0;
+    font-size: 15px;
+    line-height: 1.85;
+  }
+  /* 工具卡 07 最後那一行填空 */
+  .rule-line {
+    font-family: var(--serif);
+    font-size: 17px;
+    text-align: center;
+    padding: 18px 12px;
+    margin-top: 4px;
+    background: var(--paper-2);
+    border-radius: 4px;
+  }
+
+  a { color: var(--accent-text); }
+
+  /* ---- print ---- */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: #fff; font-size: 12pt; }
+    .hero { background: var(--accent-2); }
+    .skip-link, .period-nav { display: none; }
+    details .details-body, details .period-body { display: block !important; }
+    details summary .chev { display: none; }
+    .tool-card, .story-card, .stat-card, .lowmood-card, .headline-card, .shape-box, .evidence, .two-min { break-inside: avoid; page-break-inside: avoid; }
+    h1, h2, h3, h4, h5 { break-after: avoid; page-break-after: avoid; }
+    p, .progress-row, li { orphans: 3; widows: 3; }
+    a { color: var(--ink); text-decoration: none; }
+    section.block { padding-bottom: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1>我不會覺得自己沒有進步或是改變，因為我發現這個改變確實真的太明顯了。</h1>
+    <div class="hero-date">2026.08.12　妳自己說的</div>
+  </div>
+</section>
+
+<p class="skip-link"><a href="#archive">直接看完整紀錄 →</a></p>
+
+<div class="wrap">
+
+<section class="block" id="handbook">
+  <div class="lowmood-card">
+    <div class="lowmood-quote">我還是可以自己做到的</div>
+    <div class="lowmood-date">2026.01.29 妳自己說的</div>
+    <div class="lowmood-stats">
+      <div>七個月</div>
+      <div>25 場會議</div>
+      <div>11 次低潮，最長隔一天，妳就做了下一件事</div>
+    </div>
+  </div>
+
+  <h3 class="sub-title">卡住的時候，來這裡找答案</h3>
+
+  <details class="tool-card">
+    <summary><h4>01｜「不知道要發什麼」</h4><span class="chev">▸</span></summary>
+    <div class="details-body">
+      <div class="steps">
+        <div class="step">翻回上一篇貼文，看它落在哪一柱：身份哲學／審美觀／選品背後／創業身份</div>
+        <div class="step">這次挑一個跟上一篇不同的柱子。</div>
+        <div class="step">從那一柱的起頭句寫下去，一句就好：<br>身份哲學「我發現我越來越⋯」<br>審美觀「什麼叫做衣服穿起來『對』」<br>選品背後「這件我看了三次才決定進」<br>創業身份「朋友問我做這個有在賺錢嗎」</div>
+      </div>
+      <div class="evidence">
+        <div class="ev-title">這四柱是妳自己的十篇貼文分出來的</div>
+        <p>2026 年 6 月 29 日，把妳當時成效最好的十篇文章攤開來排，排出來就是這四種。</p>
+        <p>比例也是妳自己的：身份哲學 50％、審美觀 25％、選品背後 15％、創業身份 10％。</p>
+        <p>其中一篇的標題是〈我發現，我真的越來越喜歡自己待著～〉。「我發現我越來越⋯」這個起頭，是從那一篇拿回來的。</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="tool-card">
+    <summary><h4>02｜「打開就是空白，寫不出來」</h4><span class="chev">▸</span></summary>
+    <div class="details-body">
+      <div class="steps">
+        <div class="step">關掉文字檔。打開手機語音備忘錄，對著講三分鐘：這件事我想跟一個人說什麼。</div>
+        <div class="step">把講的全部打成字。中途不刪、不改、不排順序。</div>
+        <div class="step">打完才開始刪。刪到每一句串起來不影響讀者理解為止。</div>
+      </div>
+      <div class="evidence">
+        <div class="ev-title">妳做到過一次，沒有用 AI</div>
+        <p>2026 年 1 月 28 日下午，妳說：「最難的就是我無法不使用AI」「都不使用我我今天交不了作業」。</p>
+        <p>隔天中午，妳自己寫出兩組各五句標題，隨即說：「好像沒有想像中那麼難，只是太久沒有自己思考，只是需要一個安靜的環境跟讓自己靜下心」。</p>
+        <p>接著又說：「就是。我還是可以自己做到的」</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="tool-card">
+    <summary><h4>03｜「寫得出來但很平，沒人理」</h4><span class="chev">▸</span></summary>
+    <div class="details-body">
+      <div class="steps">
+        <div class="step">每一句標號碼，各用五個字寫「這句在講什麼」。如果兩句答案一樣，刪掉一句。</div>
+        <div class="step">找出最想講的那一句。它如果在開頭，搬到最後。</div>
+        <div class="step">逐句問：這是我的感受，還是一個大家都知道的道理？如果是道理，就改成自己的感受。</div>
+      </div>
+      <div class="evidence">
+        <div class="ev-title">這三步是拿妳自己的短文練出來的</div>
+        <p>2026 年 7 月 26 日那份改稿教學，從頭到尾就是這樣做的：一句一句標號、找出重複的、把結論搬到後面、再把道理換回妳自己的話。</p>
+        <p>那份稿子還在。</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="tool-card">
+    <summary><h4>04｜「我又不知道自己在賣什麼了」</h4><span class="chev">▸</span></summary>
+    <div class="details-body">
+      <div class="steps">
+        <div class="step">唸出這一句：「我選我也想穿的，你剛好也喜歡。」</div>
+        <div class="step">打開手上任何一件貨，回答一題：我會不會為自己的小孩買這件？不會 → 這件不是妳要賣的。</div>
+        <div class="step">把「為什麼會」寫成一句話。那句話就是妳在賣的東西。</div>
+      </div>
+      <div class="evidence">
+        <div class="ev-title">妳自己已經講過答案了</div>
+        <p>2026 年 8 月 5 日，妳寫下：「同款衣服在別人店裡看不出特色，因為他們只是在賣商品，我賣的是我對它的喜歡、原因，客人會被吸引的也許不是衣服本身，是我對衣服的眼光後呈現出來的樣子」。</p>
+        <p>第 3 步就是這句話反過來——把「我對它的喜歡、原因」寫出來。</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="tool-card">
+    <summary><h4>05｜「有人問了但我不知道怎麼回」</h4><span class="chev">▸</span></summary>
+    <div class="details-body">
+      <div class="steps">
+        <div class="step">先想這一句：他問的不只是衣服，他問的是「我能放心買嗎」。</div>
+        <div class="step">照他問的那一類回：<br>問尺寸／材質 → 私訊直接回答，回完給結帳連結<br>問有沒有貨 → 「這款目前缺貨，我可以幫妳登記，到貨的時候第一個通知妳」<br>問什麼時候到 → 講區間，不講死日期（「10 月中到下旬」不講「10 月 18 日」）</div>
+        <div class="step">登記就是登記，先不收錢。只記名字跟尺寸。</div>
+      </div>
+      <div class="evidence">
+        <div class="ev-title">缺貨這一句是 7 月 30 日那天調出來的</div>
+        <p>原本的講法是「賣完了」。那天改成「幫妳登記、到貨第一個通知妳」。</p>
+        <p>說「賣完了」，這段對話就結束了。說「幫妳登記」，這個人還留在妳的名單上。</p>
+        <p>登記先不收錢，是為了讓她開口說「我要」變得容易。錢在到貨的時候收。</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="tool-card">
+    <summary><h4>06｜「不知道要不要進這批貨、要賣多少錢」</h4><span class="chev">▸</span></summary>
+    <div class="details-body">
+      <div class="steps">
+        <div class="step">進不進：我會不會為自己的小孩買這件？不會 → 不進。</div>
+        <div class="step">要賣多少：三題各給 1 到 5 分——物理（日本製？有機棉？材質有沒有差別？）、情感（低飽和？手繪？刺繡？是那個風格嗎？）、稀缺（蝦皮找得到嗎？真的有限量嗎？）</div>
+        <div class="step">加總換倍數：12 分以上 → 進貨成本的 2.5 到 3.5 倍；8 分以下 → 進貨成本的 1.5 到 1.8 倍</div>
+      </div>
+      <div class="evidence">
+        <div class="ev-title">妳自己先看出來的</div>
+        <p>2026 年 7 月 30 日，妳說：「我已經是賣的超級無敵便宜，所以我還可以有拉高的空間」</p>
+        <p>那天妳是憑感覺算出來的，把那次的判斷寫成步驟，每一批貨都可以再算一次。</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="tool-card">
+    <summary><h4>07｜「這件事我不知道怎麼決定」</h4><span class="chev">▸</span></summary>
+    <div class="details-body">
+      <p>8 月 4 日那天，妳其實已經走過一次。</p>
+      <p>前一天桌上的方向不是妳自己想的，妳先照著改了。隔天妳自己回來，把理由講完，再把方向重新定掉。</p>
+      <p>那天的順序只有三件事：</p>
+      <div class="steps">
+        <div class="step">我現在是在找答案，還是在找人同意我？</div>
+        <div class="step">如果現在沒有人可以問，我會選哪一個？</div>
+        <div class="step">我選這個，是因為什麼？</div>
+      </div>
+      <p>最後只剩一行：</p>
+      <div class="rule-line">我選 ______，因為 ______。</div>
+    </div>
+  </details>
+
+  <h3 class="sub-title">妳自己做的那八個決定</h3>
+
+  <div class="stat-card">
+    <div class="stat-eyebrow">妳現在站在哪裡</div>
+    <div class="stat-quote">「我還是想專注於『父母客群』，把『小個子女性』當成一個有趣的額外故事就好。」</div>
+    <div class="stat-sign">— 妳，八月四號</div>
+    <div class="stat-row"><div class="stat-num">11</div><div class="stat-text">次。七個月裡，妳講出喪氣話又接著做了一件具體的事，最長隔一天。</div></div>
+    <div class="stat-row"><div class="stat-num">13</div><div class="stat-text">次。最後這一個月，妳自己做決定、自己改掉已經定好的方向，前面五期加起來是六次。</div></div>
+    <div class="stat-row"><div class="stat-num">17</div><div class="stat-text">件。七月十三號到八月八號，二十七天，妳留下十七件寫出來的東西。</div></div>
+    <div class="contrast-pair">
+      <div>一月六號：「其實我都不知道我主要的品牌方向真的會有受眾嗎」</div>
+      <div>八月四號：「我還是想專注於『父母客群』」</div>
+    </div>
+  </div>
+
+  <div class="story-card">
+    <div class="story-title">4／30　自己把受眾方向從媽媽圈轉開</div>
+    <p>這件事是妳自己起的頭。</p>
+    <blockquote>「前一個禮拜留言開始，我可能沒有開始說特定要去留媽媽了，就是主要是看那種跟個人個性，或是一些想法的那種文章會去留言，然後就更有共鳴，就是會想到我也是這樣。」</blockquote>
+    <blockquote>「之前媽媽會比較，雖然也會有些有共鳴想要留，但是有時候真的就那時候就是有一點為了留而留這樣子。」</blockquote>
+    <p>這一場之後，媽媽圈作為主受眾的路線開始退場。</p>
+  </div>
+
+  <div class="story-card">
+    <div class="story-title">5／21　推掉我提的練習方向，自己定影片規則</div>
+    <p>那天我建議妳模仿大饅的拍法練影片，問妳要不要讓兒子入鏡。</p>
+    <blockquote>「那我可以維持現在我主要影片就是我實拍那個衣服就好，人的話可能就是主要是在現實動態，我就比較不會出現在影片這樣子。」</blockquote>
+    <p>我當場把原本的提議收回來，改成只練開頭的拍法。</p>
+  </div>
+
+  <div class="story-card">
+    <div class="story-title">7／24　自己找到彈性貨源，自己開始測女裝</div>
+    <p>這兩件都不在作業裡。妳在 LINE 上自己講的。</p>
+    <blockquote>「訂購會比較彈性，但利潤會變低，但我覺得沒關係」</blockquote>
+    <blockquote>「今天突然想試試看女裝😂」</blockquote>
+    <blockquote>「我今天先買自己一件跟我選品一件來測試。測到貨時間，看+運費整個成本」</blockquote>
+  </div>
+
+  <div class="story-card">
+    <div class="story-title">7／30　那一場下半段，角色反過來了</div>
+    <p>妳先問我要不要聽，接著開始講妳每天真的在碰的進貨成本。</p>
+    <blockquote>「有簽約的基本上就是原價的半價。」</blockquote>
+    <blockquote>「然後那個單次叫貨的選擇性也比較多，因為我不是說就是我們這邊，它有時候會上上下下，就是貨源不穩定；可是那個單次叫貨就是該有的都會有，這樣。」</blockquote>
+    <p>從頭到尾都是妳在講，我在問。</p>
+  </div>
+
+  <div class="story-card">
+    <div class="story-title">7／30　第一次要求作業減量</div>
+    <p>那天我說想把作業難度拉高。</p>
+    <blockquote>「我只有一個〔問題〕，我覺得那個作業題目可以少一點，但是就是問的東西是 OK 的。」</blockquote>
+    <p>難度可以，量太多。我當場答應下一週減量。</p>
+  </div>
+
+  <div class="story-card">
+    <div class="story-title">7／31　第一次自己寫出邀請句，還準備兩個版本</div>
+    <p>那天的作業是問妳想學起來的一件事、不想做的一件事。晚上妳多傳了兩篇文章來。</p>
+    <blockquote>「如果你們也喜歡幫寶貝打扮成大人感，歡迎私訊跟我交流喔～」</blockquote>
+    <p>隔一分鐘：</p>
+    <blockquote>「或是」<br>「如果你們也喜歡幫寶貝打扮成大人感，歡迎在下面分享你們家寶貝的大人感穿搭～」</blockquote>
+  </div>
+
+  <div class="story-card">
+    <div class="story-title">8／4　把我給的方向全部收掉，自己重寫</div>
+    <p>8／3 我給了三個首頁候選，方向是「155cm 以下的窄身女孩」。那天妳照這個方向改完了。隔天妳說：</p>
+    <blockquote>「老師，感謝你的建議。我想了想，我覺得『155cm 以下的窄身女孩也能一起穿』這個定位太限制了。我不想把它當成『主要定位』。我還是想專注於『父母客群』，把「小個子女性」當成一個有趣的額外故事就好。所以我的簡介改成：我選我也想穿的，你剛好也喜歡。不用疊穿、不用複雜搭配　一件就很有講究的日系大人感童裝　可以嗎？」</blockquote>
+    <p>我回：可以，我沒有更好的意見了。</p>
+    <p>七個月裡，方向已經定完、隔天回頭推翻、而且方向真的照妳說的改了，這是唯一一次。發生在妳說「我開始變得糜爛」的隔天。</p>
+  </div>
+
+  <div class="story-card">
+    <div class="story-title">8／6　知道這個做法不討喜，還是選了</div>
+    <blockquote>「就是都是沒有我人去說的內容，就是一個用圖片去呈現整個影片的那種方式，可是我就是很喜歡，可是就不是現在大家會去看的那種影片，就是我喜歡的那個方式是現在的人不太會去停下來看的模式。」</blockquote>
+    <p>我問妳自己喜歡嗎，妳回：「對啊，喜歡。」</p>
+    <p>七月二十三號妳說過：「可是流量突然變差了。」</p>
+  </div>
+
+  <div class="group-label">不是我說的</div>
+  <ul class="notmine-list">
+    <li>六月九號在親子館，一位媽媽問阿程身上那件是不是泳衣。</li>
+    <li><blockquote>「這件好好看！請問可以從哪裡購買？」</blockquote>— 一則私訊，七月二十一號</li>
+    <li>另一位媽媽把妳身上的衣服當成大人的，回頭問妳有沒有小孩款。</li>
+    <li>四月十五號那一篇，十四則留言，全部是客人在問尺寸、顏色、材質。</li>
+    <li>六月五號，一位服飾店闆娘發文標記妳，那一天來了六個新粉絲。</li>
+    <li>五月二十六號，妳大嫂把針織套裝當成大人衣服，想跟妳買。</li>
+  </ul>
+
+  <h3 class="sub-title">往後自己發文，照這幾點走</h3>
+  <p>繼續發自己的觀點加照片；商品類的貼文，一週發一到兩篇就好（如果妳每天都在發文的話）。</p>
+
+  <h5 class="period-h">卡住三個月的時候，回來翻這份清單</h5>
+  <p>到時候不用重讀整本。就回到這七句，看看哪些還會卡住：</p>
+  <ul class="checklist">
+    <li><label><input type="checkbox"><span>不知道要發什麼——這件事我現在還會卡住嗎？</span></label></li>
+    <li><label><input type="checkbox"><span>打開就是空白，寫不出來——這件事我現在還會卡住嗎？</span></label></li>
+    <li><label><input type="checkbox"><span>寫得出來但很平，沒人理——這件事我現在還會卡住嗎？</span></label></li>
+    <li><label><input type="checkbox"><span>不知道自己在賣什麼了——這件事我現在還會卡住嗎？</span></label></li>
+    <li><label><input type="checkbox"><span>有人問了不知道怎麼回——這件事我現在還會卡住嗎？</span></label></li>
+    <li><label><input type="checkbox"><span>不知道要不要進貨、怎麼定價——這件事我現在還會卡住嗎？</span></label></li>
+    <li><label><input type="checkbox"><span>有件事不知道怎麼決定——這件事我現在還會卡住嗎？</span></label></li>
+  </ul>
+  <p>三個月後，我會把這一頁再傳給妳一次。</p>
+</section>
+
+<hr class="divider">
+
+<section class="block" id="archive">
+  <h2 class="section-title">這七個月，妳是怎麼走過來的</h2>
+  <p class="byline">C.bobo × 這就是品牌<br>2026 年 1 月 1 日 — 2026 年 8 月 13 日</p>
+
+  <p>前面那一本，是卡住的時候拿來用的。</p>
+  <p>這一本不用讀完。</p>
+  <p>七個月發生過的事都放在這裡。哪天妳只是想確認一件事到底有沒有發生過，再翻到那一期去找。</p>
+  <p>真的只想看兩分鐘的話，看下面那張表就夠了。</p>
+
+  <h3 class="sub-title">一、妳的進步曲線</h3>
+  <p class="lede">一場會議一行，寫的是那次留下了什麼。★＝妳自己想通、自己說出來、自己決定的。○＝一起討論出來的，或我主導教的。共 25 場。</p>
+
+  <div class="progress-line">
+    <div class="progress-period-label">第一期（受眾研究＋寫作基礎）</div>
+    <div class="progress-row"><span class="mark">★</span><span class="progress-date">01/09 週1</span><span>主動講出「我孩子1歲前，我沒有好好陪伴他」，這句成為第一個品牌故事素材</span></div>
+    <div class="progress-row"><span class="mark">○</span><span class="progress-date">01/16 週2</span><span>被逐層追問之後說出「先顧生理，不顧道理」，第一個品牌型概念誕生</span></div>
+    <div class="progress-row"><span class="mark">○</span><span class="progress-date">01/23 週3</span><span>效益延伸法練習：把「多想一層」放進寫作前的步驟</span></div>
+    <div class="progress-row"><span class="mark">★</span><span class="progress-date">01/30 週4（結業）</span><span>脫離 AI 自己寫出標題和句子：「頭腦一下就有東西了」</span></div>
+
+    <div class="progress-period-label">第二期（品牌根基）</div>
+    <div class="progress-row"><span class="mark">○</span><span class="progress-date">02/26 週1</span><span>把「不敢寫」拆開，根源是完美主義與材質恐懼</span></div>
+    <div class="progress-row"><span class="mark">★</span><span class="progress-date">03/06 週3</span><span>從需要 AI 協助，到 40 分鐘獨立寫完 3 篇文章</span></div>
+    <div class="progress-row"><span class="mark">○</span><span class="progress-date">03/19 週8（結業）</span><span>把「那一單救不救得回來」拉到成交流程阻力與受眾辨識誤差兩個底層問題</span></div>
+
+    <div class="progress-period-label">第三期（商業與定位）</div>
+    <div class="progress-row"><span class="mark">★</span><span class="progress-date">03/27 週1</span><span>自己說出「就是要寫到說服我自己」</span></div>
+    <div class="progress-row"><span class="mark">○</span><span class="progress-date">04/02 週2</span><span>拆解對標帳號，練出把物理感受轉譯成賣點的手感</span></div>
+    <div class="progress-row"><span class="mark">○</span><span class="progress-date">04/10 週3</span><span>深挖之後開始離開「效率型選品」</span></div>
+    <div class="progress-row"><span class="mark">○</span><span class="progress-date">04/16 週4</span><span>定位定稿：「我選我也想穿的，你剛好也喜歡。」</span></div>
+    <div class="progress-row"><span class="mark">★</span><span class="progress-date">04/30 週5</span><span>帶回日本旅行的穿搭觀察，確立「不精緻的親子舒適穿衣生活」</span></div>
+
+    <div class="progress-period-label">第四期（創作者研究）</div>
+    <div class="progress-row"><span class="mark">★</span><span class="progress-date">05/07 週1</span><span>說出「我的受眾就是我自己」「大概就是在服務另外一個我」，確立「用我喜歡的大人眼光，分享我喜歡的迷你版」</span></div>
+    <div class="progress-row"><span class="mark">★</span><span class="progress-date">05/14 週2</span><span>研究大饅的過程中說出「我很喜歡經營，但我感受不到我的生活」</span></div>
+    <div class="progress-row"><span class="mark">★</span><span class="progress-date">05/21 週3</span><span>自己決定不換研究對象，繼續深挖同一個創作者；同晚自己比對出同一套衣服換一件褲子搭就好看</span></div>
+    <div class="progress-row"><span class="mark">○</span><span class="progress-date">05/28 週4</span><span>外部驗證：大嫂把針織套裝當成大人衣服，想跟妳買（原始紀錄日期為 5/26）</span></div>
+    <div class="progress-row"><span class="mark">○</span><span class="progress-date">06/04 週5</span><span>商業模式定案，每月 8 號固定開單日；第一支完整影片發出</span></div>
+
+    <div class="progress-period-label">第五期（找到那份自在）</div>
+    <div class="progress-row"><span class="mark">★</span><span class="progress-date">06/11 週1</span><span>說出「真的是有感受生活才能打穿」</span></div>
+    <div class="progress-row"><span class="mark">★</span><span class="progress-date">06/18 週2</span><span>說出「我就覺得我好像一直在說謊」，理解固定話術不是沒人情味</span></div>
+    <div class="progress-row"><span class="mark">★</span><span class="progress-date">06/25 週3</span><span>說出「骨子裡早就喜歡這個風格，只是以前不敢穿」</span></div>
+    <div class="progress-row"><span class="mark">★</span><span class="progress-date">07/07 週4</span><span>「我現在就不太會去看說別人到底會怎麼想，或者怎麼看、會不會覺得你怎麼樣，我就是覺得還好，就這樣啊，我喜歡就好了」</span></div>
+
+    <div class="progress-period-label">第六期（內容衝刺）</div>
+    <div class="progress-row"><span class="mark">★</span><span class="progress-date">07/16 週1</span><span>自己說出流量斷點的真相：以前偶爾會有人來問，現在完全沒人來問，因為都發自己的東西</span></div>
+    <div class="progress-row"><span class="mark">○</span><span class="progress-date">07/23 週2</span><span>從「推過一次就算了」到理解重複曝光的必要；格子褲斷貨的事坦誠揭露</span></div>
+    <div class="progress-row"><span class="mark">★</span><span class="progress-date">07/30 週3</span><span>角色反轉，主動教我簽約 vs 單次叫貨的成本結構；第一次主動要求作業減量</span></div>
+    <div class="progress-row"><span class="mark">★</span><span class="progress-date">08/06 週4</span><span>分享看蜘蛛人的私人片段：「完全沒有這樣開心過」</span></div>
+  </div>
+
+  <div class="shape-box">
+    <p><strong>這條線的形狀</strong></p>
+    <p>25 場裡，15 場是妳自己想通的，10 場是一起討論出來的。</p>
+    <p>不是一路往上。第二、三期比較少是妳自己來的，那段的方向多半是我提的。轉折發生在第四期到第五期之間，之後大部分都是妳自己先想到。</p>
+  </div>
+
+  <h3 class="sub-title">二、每個月的成長紀錄</h3>
+
+  <nav class="period-nav" aria-label="跳到某一期">
+    <a href="#p1">第一期・受眾研究＋寫作基礎</a>
+    <a href="#p2">第二期・品牌根基</a>
+    <a href="#p3">第三期・商業與定位</a>
+    <a href="#p4">第四期・創作者研究</a>
+    <a href="#p5">第五期・找到那份自在</a>
+    <a href="#p6">第六期・內容衝刺</a>
+  </nav>
+
+  <details class="period" id="p1">
+    <summary><div class="ph"><h4>第一期<span class="p-range">　2026年1月1日—1月31日・受眾研究＋寫作基礎</span></h4></div><span class="chev">▸</span></summary>
+    <div class="period-body">
+      <div class="headline-card">
+        <div class="hc-label">代表原話</div>
+        <div class="hc-quote">「好像沒有想像中那麼難，只是太久沒有自己思考，只是需要一個安靜的環境跟讓自己靜下心。就是。我還是可以自己做到的。」（1/29）</div>
+        <div class="hc-growth">1/28妳說沒有AI交不了作業；隔天妳自己寫出十句標題，說「沒有想像中那麼難」。</div>
+      </div>
+
+      <div class="month-quote">
+        <p>妳那個月說的一句話：「我還有自己的問題　就是其實我都不知道我主要的品牌方向真的會有受眾嗎」</p>
+        <div class="mq-date">1/6 LINE</div>
+      </div>
+
+      <h5 class="period-h">這一期怎麼跑的</h5>
+      <p>LINE 陪跑。每天早上九點給作業，晚上回覆。中間四場 Google Meet 週會。</p>
+
+      <h5 class="period-h">這個月留下了什麼</h5>
+      <p>1/2　第一個作業是整理受眾語言，題目是「妳的受眾在用什麼語言說自己的困境」。品牌的起點放在「聽」。</p>
+      <p>1/5　開始在 Threads 上找媽媽的真實貼文，整理出第一批受眾語言。</p>
+      <p><strong>1/6</strong><br>這一天，妳第一次講出自己的故事：「我孩子1歲前，我沒有好好陪伴他」。</p>
+      <p>定位焦慮也在同一天冒出來。當天下午妳還說過：「我不敢發這個⋯🥹這樣我不是一個好媽媽」。</p>
+      <p><strong>1/7</strong><br>隔天開始學五句式文案公式：把受眾說過的話直接拿來當開頭，不用自己描述受眾。</p>
+      <p>當天交出第一篇。隔天回報成效：兩個陌生人按讚、一個轉發，妳去對方文章底下留言。</p>
+      <p>同一天，妳自己寫下：「這幾天深層問題讓我自己也慢慢看懂我要做什麼，我想做什麼，我的美感可以帶來什麼幫助。」</p>
+      <p>接下來兩週，很多東西一個一個被做出來。</p>
+      <p>1/12　三大內容支柱確立：媽媽真實狀態與內心拉扯、美感穿搭、個人成長與療癒。</p>
+      <p>1/13　「先顧生理，不顧道理」誕生。這句是從妳自己的觀察長出來的。</p>
+      <p>1/14　文案具象化：動詞比形容詞有力。說出場景，不用說出感受。</p>
+      <p>1/15　把「兒子第一年沒有好好陪」寫成第一篇正式品牌文章。</p>
+      <p>1/20　標題執行練習。</p>
+      <p>1/22　黃金自問效益延伸法：每個說法往下挖三層。同一天妳自然說出一段話，我當場問妳知不知道那段話已經把品牌特色講出來了。</p>
+      <p>1/26–1/27　九個標題模板；30 分鐘寫出 7 個標題。</p>
+      <p>然後到了 1/28。</p>
+      <p>妳說：「最難的就是我無法不使用AI⋯／都不使用我我今天交不了作業」。</p>
+      <p>隔天中午。</p>
+      <p>妳自己寫出兩組各五句標題，沒用 AI。</p>
+      <p>寫完之後，妳回報：「好像沒有想像中那麼難，只是太久沒有自己思考，只是需要一個安靜的環境跟讓自己靜下心。」</p>
+      <p>接著又說：「就是。我還是可以自己做到的。」</p>
+      <p><strong>1/30</strong><br>早上妳先說，前一天照架構寫的那篇「成效沒有很好🥲」。</p>
+      <p>下午又交出照樣造句的成果，回報「想得很快　又很順」「就是頭腦一下就有東西了」。</p>
+      <p>當天晚上，第一期結業會議。</p>
+
+      <h5 class="period-h">這一期結束時妳的定位語言</h5>
+      <p>還停在「有沒有受眾」這個問題上。受眾在這個階段還是一個等著被查證的外部事實：世界上到底存不存在會買我東西的人。</p>
+
+      <h5 class="period-h">妳自己做的決定</h5>
+      <p>1/6 那句「我孩子1歲前，我沒有好好陪伴他」是妳自己講的，那週的作業沒有問到自己的故事。</p>
+    </div>
+  </details>
+
+  <details class="period" id="p2">
+    <summary><div class="ph"><h4>第二期<span class="p-range">　2026年2月25日—3月20日・品牌根基</span></h4></div><span class="chev">▸</span></summary>
+    <div class="period-body">
+      <div class="headline-card">
+        <div class="hc-label">代表原話</div>
+        <div class="hc-quote">「我的『不敢寫』是因為自己不夠自信」（2/25）</div>
+        <div class="hc-growth">這一期從不敢寫開始。2/25，妳把原因指回自己：不夠自信。到了後面，一筆訂單裡，妳還是會先替客人擔心，主動提出單件免運。</div>
+      </div>
+
+      <div class="month-quote">
+        <p>妳那個月說的一句話：「我的『不敢寫』是因為自己不夠自信」</p>
+        <div class="mq-date">2/25 LINE，同一則訊息結尾妳寫「很多原因導致我不敢寫得這麼自信，字有點多，不知道老師有沒有明白我想表達的😂」</div>
+      </div>
+
+      <h5 class="period-h">這一期怎麼跑的</h5>
+      <p>三場正式會議（2/26、3/6、3/19），其餘靠 LINE。無逐字稿。</p>
+
+      <h5 class="period-h">這個月留下了什麼</h5>
+      <p>2/25　開跑第一天談社交焦慮與能量損耗，建立「社交節能化」。</p>
+      <p>2/26　確立 9 篇文章計劃。開始練具象化：把抽象形容詞換成動詞加名詞。同一天妳主動回報：「昨天你給我的起毛球那些。我又學到了　我真的以為起毛球是不好　謝謝」，接著說「然後我又有靈感了 有點開心」。</p>
+      <p>2/27　雙軌工作流：日常靈感庫與正式發文庫分開。</p>
+      <p>3/6　40 分鐘獨立寫完 3 篇文章，沒有用 AI 工具協助。</p>
+      <p>3/9　天秤比喻，第一次看到自己承擔的進貨墊錢風險與眼光成本。妳的反應是「越打越心酸」。</p>
+      <p><strong>3/10</strong><br>這天下午，妳先卡在要不要發限時動態。</p>
+      <blockquote>「其實就是又不敢發限時動態分享／覺得跟自己平常發的選品審美有衝突😅／還是會自己困住不敢太做自己」</blockquote>
+      <p>兩個多小時後，妳回：「發了啦🤣」。</p>
+      <p>當天晚上，妳把「叫貨 10 件的心酸」寫成第一篇完整的品牌故事。裡面有一句：「身為一個還在累積客源的新手，在還沒有把握之前，我值得為了這份堅持的喜歡，去扛下這個門檻嗎？」</p>
+      <p>我當晚回妳：在妳完整打出來之前，我對妳的品牌故事幾乎一無所知。</p>
+      <p>3/11　商業大地圖健檢：價值、行銷、銷售、交付、財務五個維度。</p>
+      <p>3/16　拆解廣告引流但預購流失的原因。</p>
+      <p>3/17　預購回覆的語氣換了一個位置：從「因為沒空間所以無法塞貨」變成「因為對品質龜毛所以堅持不塞貨」。</p>
+      <p>3/18　LAER 框架，用在預購等待、高客單價質疑、湊免運猶豫三個場景。</p>
+      <p>3/19　結業會議，確認核心卡點是成交流程阻力加上受眾辨識誤差。</p>
+      <p>3/20　妳說：「而且最近強力推廣日本品牌。不懂的（尺寸等）去問簽約的廠商／都被酸言酸語／心好累」「只喜歡我掏錢叫貨／不喜歡我提出問題」。隨即又回：「沒關係　我還有老師跟Gemini」。同一天晚上妳主動傳來：「老師。打擾。我找到印證台灣潮ㄕ的問題了」，接著把日本品牌吊牌上的保養說明整段翻譯出來，回答了前一天會議留下的問題。</p>
+
+      <h5 class="period-h">這一期結束時妳的定位語言</h5>
+      <p>價格的參考點放在客人身上。3/19 結業會議上談到一筆訂單，妳的處理方式是：擔心對方是為了湊免運、又有經濟壓力，所以主動提出單件也可以免運。價格在這個階段是需要被解釋、需要補償的東西。</p>
+
+      <h5 class="period-h">妳自己做的決定</h5>
+      <p>這一期的紀錄裡沒有妳自己拍板或推翻方向的事件。這一格先留白。</p>
+    </div>
+  </details>
+
+  <details class="period" id="p3">
+    <summary><div class="ph"><h4>第三期<span class="p-range">　2026年3月19日—5月3日・商業與定位</span></h4></div><span class="chev">▸</span></summary>
+    <div class="period-body">
+      <div class="headline-card">
+        <div class="hc-label">代表原話</div>
+        <div class="hc-quote">「因為之前走那種很可能偏溫馨，就講一講會變有點溫馨，就感覺又不太像我，因為我就走那種溫馨路線。」（4/16）</div>
+        <div class="hc-growth">這一期，像不像自己開始變成一個很直接的判準。4/8，妳不等作業指示，自己決定用質感角度重寫文案；4/30，妳又自己把受眾方向從媽媽圈轉開。</div>
+      </div>
+
+      <div class="month-quote">
+        <p>妳那個月說的一句話：「因為之前走那種很可能偏溫馨，就講一講會變有點溫馨，就感覺又不太像我，因為我就走那種溫馨路線。」</p>
+        <div class="mq-date">4/16 週會</div>
+      </div>
+
+      <h5 class="period-h">這一期怎麼跑的</h5>
+      <p>五場週會，開始有逐字稿。</p>
+
+      <h5 class="period-h">這兩個月留下了什麼</h5>
+      <p>3/19　成交阻力診斷，TA 三個假設：懶人質感派、CP 值派、懶人實務派。</p>
+      <p>3/23　剝洋蔥購買理由，拆「為什麼有人買」的深層動機。</p>
+      <p>3/25　電梯推銷練習：50 字、禁用術語。訓練「只剩一個理由時你選哪個」的判斷。</p>
+      <p>3/26　剝洋蔥實作六組。同一天發現「大地色等於髒污緩衝色」。</p>
+      <p>3/27　妳自己說出「就是要寫到說服我自己」。</p>
+      <p>3/31　三題假設客人問題，第一次設計系統性的客服回覆。</p>
+      <p>4/2　拆解三個對標帳號，「自帶小型電風扇的洋裝」這個比喻在這天出現。</p>
+      <p>4/3　週會確認：選品是美術展現，不是買賣；差異化來自品味，不來自價格。這一場第一次把「為什麼買這件衣服」跟「為什麼選妳」分開講。妳說：「如果兩個月前教這個，我可能會崩潰吧。」</p>
+      <p>4/7　露肩上衣文案，不等作業指示自己套框架、找角度、調語氣。裡面有一句：「品味傳承的成就感，真的只有當媽的才懂有多爽。」</p>
+      <p><strong>4/8</strong><br>不等出題，妳自己決定用質感角度重寫咖啡色洋裝。</p>
+      <p>開頭是：「據說：讓一個小女孩在人群中成為焦點，平均只需要三秒鐘的第一眼。」</p>
+      <p>這篇瀏覽數從前一篇的 30 跳到 349。</p>
+      <p>升級後的最後一版是妳自己調的，妳加了「幼童穿搭冷知識：」這個標籤。</p>
+      <p>4/9　發現粉絲期待的落差：677 個粉絲是追蹤育兒洞察來的，當時在發產品文案。</p>
+      <p>4/15　一篇貼文瀏覽 766，14 則留言全是客人在問尺寸、顏色、材質，妳一則一則回，最後成交。</p>
+      <p>4/16　定位句定稿：「我選我也想穿的，你剛好也喜歡。」</p>
+      <p>4/29　日本旅行帶回的觀察對象：Suki、大饅、老辣妹。</p>
+      <p><strong>4/30</strong><br>前一段時間，妳還在處理 677 個粉絲是追蹤育兒洞察來的、當時卻在發產品文案的落差。</p>
+      <p>這天，妳自己起頭講留言方式的改變：</p>
+      <blockquote>「前一個禮拜留言開始，我可能沒有開始說特定要去留媽媽了，就是主要是看那種跟個人個性，或是一些想法的那種文章會去留言，然後就更有共鳴，就是會想到我也是這樣。」</blockquote>
+      <p>接著妳又說：</p>
+      <blockquote>「之前媽媽會比較，雖然也會有些有共鳴想要留，但是有時候真的就那時候就是有一點為了留而留這樣子。」</blockquote>
+      <p>5/1　定位語言具體化：「不精緻的親子舒適穿衣生活」。</p>
+      <p>5/3　完整的品牌定位資訊文件發布。</p>
+
+      <h5 class="period-h">這一期結束時妳的定位語言</h5>
+      <p>差異化放在「講話的調性」上。這個階段是在挑一條路線（溫馨的、不溫馨的），判準是像不像自己。</p>
+
+      <h5 class="period-h">妳自己做的決定</h5>
+      <p>4/8　不等作業指示，自己決定用質感角度重寫整篇文案。</p>
+      <p>4/30　自己把受眾方向從媽媽圈轉開。這一場是妳起的頭，我沒有問。媽媽圈作為主受眾的路線從這裡開始退場。</p>
+    </div>
+  </details>
+
+  <details class="period" id="p4">
+    <summary><div class="ph"><h4>第四期<span class="p-range">　2026年5月4日—6月5日・創作者研究</span></h4></div><span class="chev">▸</span></summary>
+    <div class="period-body">
+      <div class="headline-card">
+        <div class="hc-label">代表原話</div>
+        <div class="hc-quote">「我很喜歡經營，但我感受不到我的生活」（5/13）</div>
+        <div class="hc-growth">這一期裡，妳自己定下兩條很清楚的邊界：砍掉韓國代購；推掉我提的拍片方向，自己定規則，人不出現在主要影片裡。</div>
+      </div>
+
+      <div class="month-quote">
+        <p>妳那個月說的一句話：「我很喜歡經營，但我感受不到我的生活」</p>
+        <div class="mq-date">5/13 LINE</div>
+      </div>
+
+      <h5 class="period-h">這一期怎麼跑的</h5>
+      <p>五場週會，完整逐字稿。主軸是研究一個創作者（大饅），找出自己的版本。</p>
+
+      <h5 class="period-h">這個月留下了什麼</h5>
+      <p>5/4　定位句再確認：「用我喜歡的大人眼光，分享我喜歡的迷你版」。同一天妳自己寫下：「因為我的受眾就是我自己。我怎麼選，他們就怎麼買。大概就是在服務另外一個我。」</p>
+      <p>5/6　品牌性格的邊界：最討厭提供情緒價值。理想客人是要買就直接買，不問太多。</p>
+      <p>5/7　週會。妳自己講出砍掉韓國代購的理由：「一開始兩個都有做，韓國和日本都有，但後來韓國那邊讓我不喜歡的是尺寸問題——他就給你 S、M、L，然後就沒了，而且每一家尺寸都不一樣，就算同一家有時候偏大偏小，我覺得在開盲盒，然後也要等很久，我不喜歡不確定感。日本那邊就會給很細的尺寸，比較安心。」接著妳確認了一句：「對，我自己都不確定，我真的賣不出去，我不想這樣賣。」</p>
+      <p>5/8　重複曝光是成交機制，看到第三次才確認「這個喜歡是真的」。同一天發現客戶幾乎都是獅子座、直接下單不囉嗦，尺寸集中在 100 到 120。</p>
+      <p>5/11　大饅第一印象：「自然到沒有商業感」。被問到大饅是先有生活還是先有商品，妳的回答是「先有生活」。</p>
+      <p>5/12　拆解讓妳多看一眼的畫面：鏡子自拍、芭蕾鞋、手繪。同一天矛盾浮現：每天還是要營業，可是要自然無商業感。</p>
+      <p><strong>5/13</strong><br>這一天先從生活卡住開始。</p>
+      <blockquote>「老師。對不起／我這兩天也很想感受／但我兒子讓我每天都心情不好／這心情讓我不想拍照 不想發文」</blockquote>
+      <p>接著妳說：</p>
+      <blockquote>「他開始在公共場合不受控尖叫大哭大腦／我好累／我很喜歡經營，但我感受不到我的生活」</blockquote>
+      <p>同一天晚上，妳自己寫出：</p>
+      <blockquote>「她把生活普通的小事都過的很浪漫　我把育兒瑣事透過文字紀錄　不管開心還是生氣」</blockquote>
+      <p>緊接著：</p>
+      <blockquote>「剛剛做完臉心情好多了。我還是想好好完成今天的作業」</blockquote>
+      <p>當晚妳報告已經幫阿程安排語言評估與職能課，也替自己報名學開車。</p>
+      <p>5/13　同一天，一位從 Threads 留言認識的媽媽跟妳買了 2 件衣服加 3 個配件。那位媽媽自己也經營服飾與民宿。</p>
+      <p>5/18　拆解能力啟動：「我的第一反應不是去欣賞他的房間，而是先看他的排版是怎麼排的。」</p>
+      <p>5/19　用新結構寫文：情境、主角、對比、感受。</p>
+      <p>5/20　一位客人沒有事先詢問就直接下單。當月日本已集單截止，妳主動退款取消。那位客人是私人帳號，靠限時動態才找得到人。</p>
+      <p><strong>5/21</strong><br>週會。妳先說：</p>
+      <blockquote>「我一直在做這些，但是好像，就是我還能做什麼這樣。像那個影片，我就是一直重複你拍的那個教學，然後一直重複做。」</blockquote>
+      <p>接著是：</p>
+      <blockquote>「我覺得我還在迷茫，然後如果要再去學下一個，我覺得我會亂掉。」</blockquote>
+      <p>我建議妳下週模仿大饅的拍法，問要不要讓兒子入鏡，還提了折衷版。</p>
+      <p>妳回：</p>
+      <blockquote>「那我可以維持現在我主要影片就是我實拍那個衣服就好，人的話可能就是主要是在現實動態，我就比較不會出現在影片這樣子。」</blockquote>
+      <p>我當場把原本的提議收回來。</p>
+      <p>當晚妳在 LINE 上說「好難啊啊啊」，後來自己做完一次比對：同一套衣服在玩沙的地方怎麼拍都不好看，換一件褲子搭就好看了。</p>
+      <p>當晚傳來一支新影片，附一句「這是新影片」。</p>
+      <p>5/25　拆解影片開頭，拍第一支影片。從不知道鏡頭可以前後移動，到理解遠中近切換。</p>
+      <p>5/26　大嫂看到針織套裝，以為是大人衣服，想跟妳買。</p>
+      <p>5/27　主動找影片學習、主動傳連結來拆解。</p>
+      <p>5/30　妳看著素材說出「很無聊」。</p>
+      <p>6/2　影片開頭那句「就生活 / Just, Living」是妳自己想出來的。</p>
+      <p>6/4　週會。商業模式定案：每月 8 號固定開單日。自然光最好，早上九點，不依賴後製、改移位拍攝。</p>
+      <p>6/5　第一支有完整架構的影片發出。同一天一位服飾店闆娘標記妳，一天帶來 6 個新粉絲。</p>
+
+      <h5 class="period-h">這一期結束時妳的定位語言</h5>
+      <p>「我做得對不對」的答案還在外面，要靠比對進度來回答：有沒有練到像、有沒有進到下一關。5/21 妳自己的說法是：「我一直在做這些，但是好像，就是我還能做什麼這樣。像那個影片，我就是一直重複你拍的那個教學，然後一直重複做。」</p>
+
+      <h5 class="period-h">妳自己做的決定</h5>
+      <p>5/7　自己砍掉韓國代購這條產品線。「只賣自己能確認尺寸的商品」成為妳的選品原則。</p>
+      <p>5/21　推掉我提的練習方向，自己定影片規則：主要影片實拍衣服，人只出現在現實動態裡。</p>
+      <p>5/21　同一天決定不換研究對象，繼續深挖同一個創作者。</p>
+    </div>
+  </details>
+
+  <details class="period" id="p5">
+    <summary><div class="ph"><h4>第五期<span class="p-range">　2026年6月7日—7月7日・找到那份自在</span></h4></div><span class="chev">▸</span></summary>
+    <div class="period-body">
+      <div class="headline-card">
+        <div class="hc-label">代表原話</div>
+        <div class="hc-quote">「因為那時候對待客人，我就覺得我好像一直在說謊⋯那種感覺我就是覺得自己講的心虛。」（6/18）</div>
+        <div class="hc-growth">這一期，妳開始拿自己心不心虛來檢查做法。接著連一個很小的稱呼也被妳改掉：從「媽咪」改成「您」，理由是「我也不是誰的媽媽」。</div>
+      </div>
+
+      <div class="month-quote">
+        <p>妳那個月說的一句話：「因為那時候對待客人，我就覺得我好像一直在說謊⋯那種感覺我就是覺得自己講的心虛。」</p>
+        <div class="mq-date">6/18 週會</div>
+      </div>
+
+      <h5 class="period-h">這一期怎麼跑的</h5>
+      <p>四場週會，完整逐字稿。研究對象換成 Moe Kanda 與老辣妹。</p>
+
+      <h5 class="period-h">這個月留下了什麼</h5>
+      <p>6/7　研究一個不賣任何東西、但存在感很強的帳號。同一天妳說：「在外面，衣服幫我翻譯我的精神狀態。」</p>
+      <p>6/8　「衣服從來不是生活的主角，但又因為一件衣服，讓我們有那個莫名其妙的瞬間。」</p>
+      <p>6/9　分享的視角換了：從分享衣服，變成分享一件衣服帶來的瞬間感受。同一天妳說「衣服真的只是剛好」。</p>
+      <p>6/9　親子館一位媽媽看到阿程穿防曬泳衣，問那件是不是泳衣。這件事被妳寫進當天的貼文。</p>
+      <p>6/10　第一次把選品的動機講清楚：「沒有買不至於到後悔，就是少了一件衣服而已。但買了滿足了我好奇穿在阿程身上的樣子。」</p>
+      <p>6/11　「在外面，衣服幫我翻譯我的精神狀態，但在家裡，我也只是跟著小孩一起發瘋的瘋子。」同一天妳說出「真的是有感受生活才能打穿」。</p>
+      <p>6/11　妳穿泡泡袖上衣帶阿程去親子館，一位不認識的媽媽問妳：「妳生男生怎麼還能保持得這麼優雅啊？」</p>
+      <p>6/15　練習在客服對話裡加人情溫度。</p>
+      <p><strong>6/16</strong><br>前一天還在練客服對話的語氣，這一天妳自己把稱呼也改了。</p>
+      <p>這一段是妳自己接下去講的，不是被問：</p>
+      <blockquote>「我現在也不想一直叫你媽咪，因為我那時候其實都想過這個稱呼，然後之後我都直接改成用『您』或『你』，就不要稱呼對方為媽咪。因為我覺得我自己，以我這個人的角度，我也不是誰的媽媽，所以我不想把對方當作某個女生的媽媽。因為他來買東西，可能跟我一樣的感覺，雖然是買給小孩，可是他一定也是看他喜歡的。」</blockquote>
+      <p>6/16　品牌觀點進化：透過文字販賣生活視角，而非商品本身。這一版是我歸納的，不是妳說的。</p>
+      <p>6/24　「骨子裡早就喜歡這個風格，只是以前不敢穿。」</p>
+      <p>6/25　「我現在就覺得我這樣很漂亮。」妳說得出跟一個月前有什麼不一樣。</p>
+      <p>6/28　整理過去表現好的 10 篇文章，準備第六期的內容策略。</p>
+      <p><strong>7/7</strong><br>第五期總結時，妳自己把這個變化說完：</p>
+      <blockquote>「我現在就不太會去看說別人到底會怎麼想，或者怎麼看、會不會覺得你怎麼樣，我就是覺得還好，就這樣啊，我喜歡就好了。」</blockquote>
+
+      <h5 class="period-h">這一期結束時妳的定位語言</h5>
+      <p>誠信這條線是朝內的。妳拿它來檢查自己：我心虛、我在圓謊。</p>
+
+      <h5 class="period-h">妳自己做的決定</h5>
+      <p>6/16　自己改掉對客人的稱呼，不是我提醒的。</p>
+    </div>
+  </details>
+
+  <details class="period" id="p6">
+    <summary><div class="ph"><h4>第六期<span class="p-range">　2026年7月13日—8月13日・內容衝刺</span></h4></div><span class="chev">▸</span></summary>
+    <div class="period-body">
+      <div class="headline-card">
+        <div class="hc-label">代表原話</div>
+        <div class="hc-quote">「我想說是不是我的三分鐘熱度到了／但我又會想，我真的很喜歡這些衣服+不想放棄」（7/15）</div>
+        <div class="hc-growth">這一期從懷疑自己的三分鐘熱度開始。到 8/4，妳把已經定好的方向推翻：「我還是想專注於『父母客群』，把『小個子女性』當成一個有趣的額外故事就好。」</div>
+      </div>
+
+      <div class="month-quote">
+        <p>妳那個月說的一句話：「我想說是不是我的三分鐘熱度到了<br>但我又會想，我真的很喜歡這些衣服+不想放棄」</p>
+        <div class="mq-date">7/15 LINE</div>
+      </div>
+
+      <h5 class="period-h">這一期怎麼跑的</h5>
+      <p>四場週會加期末會議，完整逐字稿、每日作業、四份週報、五份 LINE 匯出檔。六期裡紀錄最厚的一期。</p>
+
+      <h5 class="period-h">這個月留下了什麼</h5>
+      <p>6/29　第六期內容策略定案：四大柱子（身份哲學、審美觀、選品背後、創業身份），主戰場 Threads。</p>
+      <p>7/14　寫儀式感隔空喊話文：「在繁瑣的育兒日子裡，媽媽最微小的儀式感是什麼？」</p>
+      <p>7/15　整理 10 篇高成效文章各一句主題。</p>
+      <blockquote>「老師 我最近惰性真的很嚴重欸欸欸欸」<br>「跟之前瘋狂想『經營』差太多了／現在想到就發個限時動態／睡前去逛脆／讓我覺得自己『沒努力』／可能之前用力過頭了」</blockquote>
+      <p>那天妳還說「而且剛剛才想起來做作業」。然後當場交件。</p>
+      <p>交完之後，妳自己看著剛寫的東西說：「我覺得我打的都比原來的開頭還適合當開頭。」</p>
+      <p>7/16　週會。妳自己講出流量斷點：「退步也沒有吧。應該說積極度沒有那麼強，但整體的表現跟之前比不會說退步。比較是說以前偶爾會有人來問，現在是完全都沒有人來問，因為都發自己的東西。就好像在分享，就真的變成那種純分享感。」同一場妳講了刺繡長裙的事：「我喜歡的那件刺繡長裙，是小女生到膝蓋的長裙，可是我不想把它當裙子，我就量了長度，把它拿來變成長版上衣。」</p>
+      <p>7/17　沒有人指定，妳自己把 10 篇高成效文章的關鍵句抽出來，組成一篇新文章，自己下標「都是我自己」。</p>
+      <p>7/18　立領襯衫文定稿（課堂草稿妳自己接手改完）；咖啡廳儀式感修改版（整句刪掉四句離題句、新寫兩句橋接）。</p>
+      <p>7/21　一個人私訊妳：「這件好好看！請問可以從哪裡購買？」問的是大人款。妳把這句放進自己貼文的第一行。</p>
+      <p>7/22　喊話文一天之內四版。第三版收尾是：「如果穿一般大人的慵懶風總是太鬆垮，找不到滿意的寬鬆感，縮小版的大人感童裝真的是一個很好的選擇。⠀你也剛好被這種乾淨的風格擊中，也可以在下面留個言，我很樂意把這次實測的衣服尺寸細節分享給妳。」這是第六期第一次在文末寫出邀請句。</p>
+      <p><strong>7/23</strong><br>妳先主動劃出自己的界線：</p>
+      <blockquote>「不刻意寫『喜歡的留言我私訊妳』讓我比較有社交壓力的詞／就學她把IG帳號、連結或購買資訊當作入口（一樣都會附照片或影片）／這樣看的人喜歡或需要一眼就知道去哪裡，我也不需要勉強自己去出擊或尬聊，能保持最舒服的佛系分享狀態。」</blockquote>
+      <p>同一天妳翻出舊對話截圖：一位媽媽以為妳身上穿的是大人衣服，問「請問會有小孩款嗎？」；大嫂看到照片直接問價錢，也以為是大人的；一位路人 KiKi 點進來就問 M-L 號，對話之後才知道是童裝；還有一位買過媽媽款連身褲的客人回饋別家童裝 T-shirt 肩頸卡卡。</p>
+      <p>這段對話直接帶出 130／140／150 號的實穿實驗。</p>
+      <p>妳自己歸納這幾位的共同點：「她們共同點都是看圖片第一眼就被吸引，喜歡這個品牌的『大人感』。」</p>
+      <p>同一天的週會，妳又自己起頭診斷流量下滑的原因：</p>
+      <blockquote>「因為最近我有在看，因為最近的文章我寫的跟這差不多，可是流量突然變差了。我就自己去看。」</blockquote>
+      <p>接著妳說：</p>
+      <blockquote>「我覺得就是因為我現在主題就不是很像，所以就是會被人說——可能我今天發類似獨處的主題好了，我就要非常大量去找獨處類似相關的文章去留言，他可能才會把我那一篇推出去，我覺得是這個頻率。」</blockquote>
+      <p>同一場妳主動指出加社群是購買摩擦點：「這個我之前還蠻常看到很多媽媽不想加社群，他覺得很麻煩的原因我可能也懂，因為我也不喜歡。」</p>
+      <p>也是這一場，妳帶回「文不對題」這個做法：「我看到他講一個說美國航班那個，然後他這邊就放什麼耳環什麼的，我覺得啊，就是人家文不對題，反正他第一眼睛都是那個圖片的樣子，他不一定會去看你的文字。」</p>
+      <p>當晚妳在 LINE 上說：「我還有救嗎🥹／好低潮」。</p>
+      <p>7/24　妳主動回報：「老師。我有新發現，等確定可以跟老師分享」「訂購會比較彈性　但利潤會變低　但我覺得沒關係」。當天下午開始測女裝：「今天突然想試試看女裝😂」「但超級難找」「後來找到，天啊～～～～裡面還有我自己很愛的日本品牌。價錢跟日本價格一樣。我今天先買自己一件跟我選品一件來測試。測到貨時間，看+運費整個成本」。</p>
+      <p>7/25　三人社交短文。</p>
+      <p>7/27　D1 那篇發出去了。分三段發，每段配實穿照加廠商照對應。</p>
+      <p>7/28　三個選品帳號觀察，每個都寫了喜歡什麼、不喜歡什麼、理由。</p>
+      <p>7/29　定價文章讀後三句；學開車短文。</p>
+      <p>7/30　我問妳為什麼不做低價策略，妳一口氣答了五點：「這樣很廉價的感覺／要低永遠有人比你低／吸引的客人品質也不好（我自由覺得啦😂），當然也會有好的」「而且我這是小眾品牌。雖然也有人再賣／但比起大多數人賣的大眾款式少很多很多很多／而且我呈現的方式不同（IG多以reel為主／自己小孩實穿／版面有自己的風格／選品不多，但我沒我呈現我覺得都挺好🤣／主要是風格很少見，自己身為媽媽找衣服，風格真的是很難得的」。</p>
+      <p>7/30　週會。下半場換妳開口教我：「老師不是想要了解，就是有簽約跟就是可以單〔次叫〕貨的那個成本嗎？」「有簽約的基本上就是原價的半價。」「單次叫貨就是原價叫，除非可能剛好遇到他打折，他打折下來也是蠻便宜的，但是就不是——當然是不可能比半價更划算。」「然後那個單次叫貨的選擇性也比較多，因為我不是說就是我們這邊，它有時候會上上下下，就是貨源不穩定；可是那個單次叫貨就是該有的都會有，這樣。」整段是妳講、我問。同一場妳自己算出定價還有空間：「對。所以就是其實我去看別人賣這一家，我已經是賣的超級無敵便宜，所以我還可以有拉高的空間。」也是這一場，妳第一次主動要求作業減量：「我只有一個〔問題〕，我覺得那個作業題目可以少一點，但是就是問的東西是 OK 的。」商品照怎麼配妳也有一套：「我自己看有些人是放個三四張，但好像不會放超過五張。我自己也會就頂多看前面幾張而已啊，如果我是路人的話。」</p>
+      <p>7/31　D5 作業。妳寫下：「沒有發現規則，反正都文不對題了，我放什麼照片我開心就好，文字自己覺得舒服就好」「不想做的一件事：不想去管文字和照片到底配不配。原因：因為一去計較就會想特別多，文字會越改越奇怪」。同一天妳提出一個沒有答案的疑問：「我去看其他同樣有再賣這家品牌的童裝，但我自己第一眼不會想買，我不知道為什麼，明明是同一家、同一件衣服」。當天晚上妳一次交了兩篇新草稿（A 篇開車文、B 篇「明明才兩歲」），其中一篇結尾妳自己寫了私訊邀請：「如果你們也喜歡幫寶貝打扮成大人感，歡迎私訊跟我交流喔～」，隔一分鐘又補了第二個版本讓我選：「如果你們也喜歡幫寶貝打扮成大人感，歡迎在下面分享你們家寶貝的大人感穿搭～」。</p>
+      <p>7/31　玩水文補發。8/1 確認成效：5 個讚、1 則留言、2 次轉發、1 次分享。</p>
+      <p>8/3　妳說：「老師，我開示感受生活後，我這陣子最真實的感受就是：我開始變得糜爛，而且我只想放空。最近家裡和工作都發生太多事，兩邊都在拉扯，我覺得我現在的狀態真的很不好。我心裡其實很不想要放棄手邊在經營的童裝，可是看著現在的自己，又覺得做什麼都沒有成效、很無力。我想先跟老師告假，休息一下🥲」。稍後妳交出自己寫的 Bio 版本，當天又再改一版。</p>
+      <p>8/4　前一天，妳照著我給的方向改完。隔天妳又回來了。</p>
+      <blockquote>「老師，感謝你的建議。我想了想，我覺得『155cm 以下的窄身女孩也能一起穿』這個定位太限制了。我不想把它當成『主要定位』。我還是想專注於『父母客群』，把『小個子女性』當成一個有趣的額外故事就好。所以我的簡介改成：我選我也想穿的，你剛好也喜歡。不用疊穿、不用複雜搭配　一件就很有講究的日系大人感童裝　可以嗎？」</blockquote>
+      <p>我回：可以，我沒有更好的意見了。</p>
+      <p>方向就照妳寫的那句改了。</p>
+      <p>8/5　妳自己回答了四天前自己提出的問題：「同款衣服在別人店裡看不出特色，因為他們只是在賣商品／我賣的是我對它的喜歡、原因／客人會被吸引的也許不是衣服本身，是我對衣服的眼光後呈現出來的樣子」。當天晚上寫成完整文章發出去：「有時候回頭看，好像又更懂了自己的品味一點。我想分享的，其實是我對每件衣服的喜歡與原因。大家被吸引的也許不只是衣服本身，也是我理解後呈現出來的樣子。謝謝默默待在同一個頻率的你們。更多一件就很有講究的單品，和細節都收藏在精選動態裡了，一起更了解自己的品味吧～」。</p>
+      <p>8/6　週會。整場沒有推任務，先聊了二十分鐘。妳反過來問我：「是喔。你有想過把自己看完的想法寫上去嗎？還是還好？」「如果有時候你自己看到那些，是可以分享一些什麼的，也可以寫啊。就是說如果你現在想讓自己放鬆一下，沒有什麼壓力，那我覺得沒關係，就測試看看囉。」同一場妳講了自己的影片：「就是都是沒有我人去說的內容，就是一個用圖片去呈現整個影片的那種方式，可是我就是很喜歡，可是就不是現在大家會去看的那種影片，就是我喜歡的那個方式是現在的人不太會去停下來看的模式。」我問妳自己喜歡嗎，妳回：「對啊，喜歡。」同一場妳也講過：「可是我也不想為了曝光而改變自己喜歡的呈現方式。」還有那句：「我不知道我這樣子到底——當然老師會安穩，但誰會覺得很想問是誰，到底做不做得起來。」</p>
+
+      <h5 class="period-h">這一期結束時妳的定位語言</h5>
+      <p>受眾從「算出來的」變成「妳挑的」。8/4 那次，妳面前同時擺著兩群人，妳做的是挑一個當主要、把另一個降成配角。決定權從市場移到妳手上。</p>
+      <p>差異化的位置也換了：從講話的調性，換到選這件衣服的理由。調性可以模仿，理由不行。</p>
+
+      <h5 class="period-h">妳自己做的決定</h5>
+      <p>7/16　把童裝長裙量了長度，自己改當長版上衣穿。</p>
+      <p>7/23　自己診斷出流量下滑的原因；主動指出「要加社群才能買」是購買摩擦點（7/30 定案結帳不設加社群門檻）；自己觀察並帶回「文不對題」這個做法，成為第六期後半段的主要打法。</p>
+      <p>7/24　自己找到彈性貨源；自己開始測女裝，自己設計了做法：先買兩件實測到貨時間加運費加整體成本，不下大注。兩件都不在作業範圍內。</p>
+      <p>7/30　開口教我進貨的成本結構；自己算出定價還有空間；第一次主動要求作業減量；商品照怎麼配妳自己有一套。</p>
+      <p>7/31　自己決定不管文字和照片配不配；第一次自己寫出私訊邀請，還備了兩個版本。</p>
+      <p>8/4　推翻已經定完的 Bio 方向，自己重新定調。這是七個月裡唯一一次，方向已經定完、妳隔天回頭把它推翻，而且推翻成功。</p>
+      <p>8/5　自己回答了自己四天前提出的問題，並寫成文章。從提問到答完再寫成文章，全程沒有人給答案，四天。</p>
+      <p>8/6　反過來建議我怎麼經營內容；知道自己喜歡的影片做法不討喜，還是選了它。</p>
+
+      <h5 class="period-h">這一期的分佈</h5>
+      <p>前五期七個月裡，這一欄總共 6 則。第六期不到一個月，13 則。</p>
+      <p>第六期最後留下來的，是三種前五期一則都沒有的事件：教我（7/30 成本結構、8/6 內容建議）、推翻我已經定完的方向（8/4）、對陪跑本身提意見（7/30 作業減量）。</p>
+    </div>
+  </details>
+
+  <h3 class="sub-title">三、這些話，是妳自己說出來的</h3>
+  <p class="lede">客人、陌生人、家人、同業，沒被妳問就自己說出來的話。</p>
+  <ul class="notmine-list">
+    <li><blockquote>「這件好好看！請問可以從哪裡購買？」</blockquote>（一位私訊妳的人，問的是大人款，7/21）</li>
+    <li>6/9　親子館一位媽媽看到阿程穿防曬泳衣，問那件是不是泳衣。</li>
+    <li>一位媽媽誤以為妳身上穿的是大人衣服，回頭問有沒有小孩款。（日期不詳，7/23 翻出的舊對話截圖）</li>
+    <li><blockquote>「妳生男生怎麼還能保持得這麼優雅啊？」</blockquote>（親子館一位不認識的媽媽，6/11）</li>
+    <li>一位從 Threads 認識、自己也經營服飾與民宿的媽媽跟妳說，比起韓國更喜歡日本的衣服，品質跟風格都是。那次買了 2 件衣服加 3 個配件。（5/13）</li>
+    <li>3/20　一位媽媽在前一天的對話之後，隔天早上又多帶了一件。</li>
+    <li>4/15　一篇貼文瀏覽 766，14 則留言全是客人在問尺寸、顏色、材質。</li>
+    <li>5/20　一位客人沒有事先詢問就直接下單，靠限時動態才找得到人。</li>
+    <li>5/26　大嫂把針織套裝當成大人衣服，想跟妳買。</li>
+    <li>6/5　一位服飾店闆娘發文標記妳，一天帶來 6 個新粉絲。</li>
+    <li>7/23（截圖為更早的對話）　大嫂看到照片直接問價錢，以為是大人的；一位買過媽媽款連身褲的客人回饋別家童裝 T-shirt 肩頸卡卡；路人 KiKi 點進來就問 M-L 號。</li>
+    <li>7/23 盤點時確認　格子褲那位客人因為斷貨，前後錯過兩次購買機會。</li>
+    <li>5/7 會議提出　過去直接下單的客人幾乎都是獅子座，看到喜歡就直接買、不問太多、只確認尺寸，尺寸集中在 100 到 120。</li>
+  </ul>
+
+  <h3 class="sub-title">四、接下來呢？</h3>
+  <p>這件事可以只留一個很簡單的痕跡。</p>
+  <p>每發一篇，相簿裡就多一張圖。</p>
+  <p>兩週後再打開來數。裡面有幾張，就是這兩週實際發了幾篇。</p>
+
+</section>
+
+</div>
+
+</body>
+</html>

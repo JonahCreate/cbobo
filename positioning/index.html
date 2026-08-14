@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>c.bobo｜品牌定位文件</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  color-scheme:light only;
+  --paper:#FDF8EA; --paper-2:#F7EED2; --card:#FFFFFF;
+  --ink:#2B2418; --ink-2:#6B6048; --ink-3:#7C715D;
+  --rule:#ECE0C0; --rule-soft:#F3E9CB;
+  --accent:#D9A441; --accent-2:#F5E7C0; --accent-text:#946B1E;
+  --serif:"Songti TC","Songti SC","Noto Serif CJK TC","Source Han Serif TC","STSong","MingLiU",Georgia,serif;
+  --sans:"PingFang TC","PingFang SC","Noto Sans CJK TC","Microsoft JhengHei","Helvetica Neue",Arial,sans-serif;
+  --col:44rem;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-weight:400;line-height:1.9;padding:56px 20px 96px;
+  -webkit-text-size-adjust:100%;}
+.wrap{max-width:var(--col);margin:0 auto;}
+
+/* HEADER */
+.header{padding-bottom:36px;margin-bottom:44px;border-bottom:1px solid var(--ink);}
+.logo{width:188px;max-width:60%;height:auto;display:block;margin-bottom:26px;}
+.eyebrow{font-size:11px;letter-spacing:.32em;color:var(--accent-text);margin-bottom:10px;}
+.doc-title{font-family:var(--serif);font-size:27px;font-weight:600;line-height:1.5;letter-spacing:.02em;}
+.doc-meta{font-size:13px;color:var(--ink-3);margin-top:14px;}
+
+.src-note{font-size:13.5px;color:var(--ink-3);line-height:1.85;margin-top:18px;}
+
+/* ROUTES（什麼時候翻哪一章，放目錄上方）*/
+.routes{background:var(--accent-2);border-left:3px solid var(--accent);
+  padding:20px 22px;margin-bottom:20px;}
+.routes-label{font-size:11px;letter-spacing:.24em;color:var(--ink-2);
+  margin-bottom:12px;}
+.routes ul{list-style:none;}
+.routes li{font-size:16px;line-height:1.85;padding:6px 0;}
+.routes li + li{border-top:1px solid rgba(217,164,65,.28);}
+
+/* NAV */
+.nav{background:var(--card);border:1px solid var(--rule);padding:22px 24px;margin-bottom:52px;}
+.nav-label{font-size:11px;letter-spacing:.28em;color:var(--accent-text);margin-bottom:14px;}
+.nav ol{list-style:none;counter-reset:navc;}
+.nav li{counter-increment:navc;border-bottom:1px solid var(--rule-soft);}
+.nav li:last-child{border-bottom:none;}
+.nav a{display:flex;gap:12px;align-items:baseline;padding:9px 2px;
+  color:var(--ink);text-decoration:none;font-size:15px;}
+.nav a:hover{color:var(--accent-text);}
+.nav a::before{content:counter(navc,decimal-leading-zero);
+  font-family:var(--serif);font-size:12px;color:var(--accent-text);
+  letter-spacing:.08em;flex-shrink:0;}
+
+/* SECTION */
+.section{margin-bottom:64px;scroll-margin-top:20px;}
+.sec-num{font-family:var(--serif);font-size:12px;letter-spacing:.3em;
+  color:var(--accent-text);margin-bottom:8px;}
+.sec-title{font-family:var(--serif);font-size:23px;font-weight:600;
+  line-height:1.5;padding-bottom:13px;border-bottom:1px solid var(--rule);
+  margin-bottom:26px;}
+.sub{font-family:var(--serif);font-size:17px;font-weight:600;
+  line-height:1.6;margin:34px 0 14px;}
+.sub .step{color:var(--accent-text);}
+p{font-size:16.5px;line-height:1.9;margin-bottom:15px;color:var(--ink);}
+.lead{color:var(--ink-2);margin-bottom:11px;}
+
+/* PULL QUOTE（章首金句：收攏排版） */
+.pull{background:var(--ink);color:var(--paper);padding:28px 30px;margin:0 0 30px;}
+.pull-text{font-family:var(--serif);font-size:20px;font-weight:600;
+  line-height:1.75;color:var(--paper);letter-spacing:.02em;}
+.pull-date{font-size:12.5px;color:var(--accent-2);margin-top:12px;opacity:.85;}
+.pull.hero .pull-text{font-size:23px;}
+
+/* 原話 */
+blockquote.said{border-left:2px solid var(--accent);
+  padding:4px 0 4px 18px;margin:0 0 22px;}
+blockquote.said p{font-size:16.5px;line-height:1.9;margin:0;color:var(--ink);}
+blockquote.said p + p{margin-top:12px;}
+blockquote.said .qdate{display:block;text-align:right;font-size:12.5px;
+  color:var(--ink-3);margin-top:7px;}
+
+/* 給自己的提醒 / 規定 */
+.remind,.rule{background:var(--accent-2);border-left:3px solid var(--accent);
+  padding:16px 20px;margin:20px 0;}
+.remind p,.rule p{margin:0;font-size:16.5px;font-weight:600;line-height:1.9;color:var(--ink);}
+.rule{background:var(--paper-2);}
+
+/* 原則單元 */
+.principle{border-top:1px solid var(--rule);padding-top:24px;margin-top:28px;}
+.principle.first{border-top:none;padding-top:0;margin-top:0;}
+.p-name{font-family:var(--serif);font-size:17px;font-weight:600;margin-bottom:12px;}
+.p-name{padding-left:62px;text-indent:-62px;}
+.p-name .pn{display:inline-block;width:52px;margin-right:10px;text-indent:0;
+  color:var(--accent-text);font-size:14px;font-weight:700;letter-spacing:.06em;}
+
+/* LIST */
+ul.plain{list-style:none;margin:0 0 16px;}
+ul.plain li{font-size:16.5px;line-height:1.9;padding:7px 0 7px 18px;
+  position:relative;border-bottom:1px solid var(--rule-soft);}
+ul.plain li:last-child{border-bottom:none;}
+ul.plain li::before{content:'';position:absolute;left:2px;top:16px;
+  width:5px;height:5px;border-radius:50%;background:var(--accent);}
+
+/* TABLE */
+.tw{overflow-x:auto;margin:20px 0;}
+table{border-collapse:collapse;width:100%;background:var(--card);
+  font-size:14.5px;}
+th,td{border:1px solid var(--rule);padding:11px 13px;text-align:left;
+  line-height:1.75;vertical-align:top;}
+th{background:var(--paper-2);font-weight:600;font-size:13px;
+  letter-spacing:.04em;color:var(--ink-2);}
+
+hr{border:none;border-top:1px solid var(--rule);margin:44px 0;}
+
+/* FOOTER */
+.footer{margin-top:76px;padding-top:28px;border-top:1px solid var(--ink);
+  font-size:12.5px;color:var(--ink-3);line-height:1.9;}
+
+/* 手機 */
+@media (max-width:640px){
+  body{padding:36px 16px 72px;}
+  .doc-title{font-size:23px;}
+  .sec-title{font-size:20px;}
+  .pull{padding:22px 20px;}
+  .pull-text{font-size:18px;}
+  .pull.hero .pull-text{font-size:20px;}
+  .sub{font-size:16px;}
+  p,blockquote.said p,ul.plain li{font-size:16px;}
+  blockquote.said{padding:15px 16px;}
+  .logo{width:160px;max-width:70%;}
+}
+
+/* 列印（沿用結業手冊實測過的那套） */
+@media print{
+  @page{margin:16mm 14mm;}
+  body{background:#fff;padding:0;font-size:11pt;line-height:1.7;}
+  .wrap{max-width:100%;}
+  .nav{display:none;}
+  .section{page-break-inside:auto;margin-bottom:30px;}
+  .sec-title,.sub,.p-name{page-break-after:avoid;}
+  blockquote.said,.remind,.rule,.pull,table{page-break-inside:avoid;}
+  .pull{background:#f2f2f2 !important;color:#000 !important;
+    border-left:3px solid #000;}
+  .pull-text{color:#000 !important;}
+  .pull-date{color:#444 !important;}
+  blockquote.said,.remind,.rule,table,th{background:#fff !important;}
+  .tw{overflow:visible !important;}
+  a{color:inherit;text-decoration:none;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="header">
+  <img class="logo" src="data:image/png;base64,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" alt="c.bobo baby clothing">
+  <div class="eyebrow">BRAND POSITIONING</div>
+  <h1 class="doc-title">品牌定位文件</h1>
+  <div class="doc-meta">C.bobo × 這就是品牌　·　2026 年 1 月 — 8 月</div>
+  <p class="src-note">這份文件裡所有的引號內容，都來自妳 2026 年 1 月到 8 月間的真實對話與筆記，後方附上確切日期。</p>
+</header>
+
+<div class="routes">
+  <div class="routes-label">什麼時候翻哪一章</div>
+  <ul><li>進貨前猶豫要不要下手 → 〈選品原則〉</li><li>有人問「妳跟別人差在哪」 → 〈選品的審美主張〉</li><li>不確定要發什麼、或想換方向 → 〈我寫東西的規律〉</li><li>想不起來客人為什麼買 → 〈購買心理〉</li></ul>
+</div>
+
+<nav class="nav">
+  <div class="nav-label">CONTENTS</div>
+  <ol><li><a href="#ch01">品牌定位句</a></li><li><a href="#ch02">選品的審美主張</a></li><li><a href="#ch03">選品原則</a></li><li><a href="#ch04">購買心理</a></li><li><a href="#ch05">我在服務另外一個我</a></li><li><a href="#ch06">我不做什麼</a></li><li><a href="#ch07">我說話的樣子</a></li><li><a href="#ch08">我寫東西的規律</a></li><li><a href="#ch09">這門生意怎麼運作</a></li><li><a href="#ch10">別人怎麼看見我</a></li></ol>
+</nav>
+
+<main>
+<hr><section class="section" id="ch01">
+<div class="sec-num">01</div>
+<h2 class="sec-title">品牌定位句</h2>
+<div class="pull hero"><div class="pull-text">我選我也想穿的，你剛好也喜歡。</div></div>
+
+<h3 class="sub">這句話的起點</h3>
+<p>2026 年 4 月 14 日，妳在訊息裡寫下：「分享自己的審美中剛好也有人喜歡」。</p>
+<p>4 月 16 日，妳傳來改好的簡介，這句話的完整字句在這裡成型。</p>
+<h3 class="sub">背後的思考脈絡</h3>
+<p class="lead">2026 年 5 月 2 日，反思作業：</p>
+<blockquote class="said"><p>「自己想到的，那時候做作業都會覺得<br>哪有那麼多為什麼，就是「我喜歡」啊啊啊啊～～～～<br>然後冷靜之後又反問自己為什麼喜歡？<br>看自己選的童裝發現這些都是我自己會想穿，或是自己會很有興趣的一衣多穿</p><p>照著我的眼光走，會有人也喜歡我的眼光，或是有跟我一樣的眼光。」</p></blockquote>
+
+<h3 class="sub">最終的定位定調</h3>
+<p class="lead">2026 年 8 月 4 日，簡介定版：</p>
+<blockquote class="said"><p>「我選我也想穿的，你剛好也喜歡。不用疊穿、不用複雜搭配，一件就很有講究的日系大人感童裝。」</p></blockquote>
+
+<p>同一次討論裡的另一個方向是讓 155cm 以下的窄身女孩也能一起穿。妳評估後判斷這個定位太限制，決定專注在父母客群，把小個子女性留作一則額外的故事。</p>
+</section>
+<hr><section class="section" id="ch02">
+<div class="sec-num">02</div>
+<h2 class="sec-title">選品的審美主張</h2>
+<div class="pull"><div class="pull-text">「童裝是我的商品，靈魂是我的眼光。」</div><div class="pull-date">2026 年 5 月 3 日</div></div>
+
+<h3 class="sub"><span class="step">起點：</span>確立「極致自私」的視角</h3>
+<p class="lead">4 月 12 日，在那份品牌立場作業裡：</p>
+<blockquote class="said"><p>「我的選品是極致的自私審美，不是用「媽媽」的視角在選，是用一個「愛漂亮的女生」的視角在選。<br>我用我自己也想穿的審美在選童裝，選出「縮小版的自己」。<br>不是覺得小孩穿起來好看，是「我覺得好看」。」</p></blockquote>
+
+<p class="lead">同一份作業裡，關於為什麼做童裝不做女裝：</p>
+<blockquote class="said"><p>「因為賣女裝很累，要考慮身材、要考慮層次、要考慮客人穿不穿得下，還要做示範穿搭，對我這種「懶得動腦、討厭麻煩」的人來說，真的是「找自己麻煩」。<br>童裝是小朋友身體比例在那裡，穿什麼都有一種天然的「可愛濾鏡」。<br>我只需要負責「覺得好看」，剩下的「好不好看」根本沒壓力」</p></blockquote>
+
+<p class="lead">以及那天寫下的信念：</p>
+<blockquote class="said"><p>「我相信：媽媽先爽，全家就爽，生活狀態自然提升。」</p></blockquote>
+
+<h3 class="sub"><span class="step">防線：</span>決定「不承擔什麼」</h3>
+<p class="lead">4 月 13 日，關於「幫助媽媽訓練小孩穿衣品味」這個方向，妳做出了取捨：</p>
+<blockquote class="said"><p>「訓練審美聽起來好沉重😓<br>我更想強調的是陪伴跟支援<br>我不是為了讓小孩十年後變時尚大師，是想讓媽媽打開包裹的那一秒心情變好<br>感覺我在對別人小孩的未來負責<br>但我只想對我自己的眼光負責」</p></blockquote>
+
+<p class="lead">隔天（4 月 14 日），減法與邊界成型：</p>
+<blockquote class="said"><p>「我不做加法，不教穿搭，拒絕為了迎合別人而精緻的衣服。<br>我提供的是減法，讓懶得動腦、討厭麻煩的媽媽，也能維持質感的自私審美選品。<br>我不承擔別人小孩未來的審美教育，那太沈重了。<br>我只負責讓媽媽在育兒的混亂中，保有這一塊小小的視覺淨土。」</p></blockquote>
+
+<h3 class="sub"><span class="step">成型：</span>我賣的是我對它的喜歡、原因</h3>
+<p class="lead">7 月 31 日，妳拋出了一個疑問：</p>
+<blockquote class="said"><p>「我去看其他同樣有再賣這家品牌的童裝，但我自己第一眼不會想買，我不知道為什麼，明明是同一家、同一件衣服」</p></blockquote>
+
+<p class="lead">五天後（8 月 5 日），妳自己找到了答案：</p>
+<blockquote class="said"><p>「同款衣服在別人店裡看不出特色，因為他們只是在賣商品<br>我賣的是我對它的喜歡、原因<br>客人會被吸引的也許不是衣服本身，是我對衣服的眼光後呈現出來的樣子」</p></blockquote>
+
+</section>
+<hr><section class="section" id="ch03">
+<div class="sec-num">03</div>
+<h2 class="sec-title">選品原則</h2>
+<div class="principle first"><div class="p-name"><span class="pn">原則 01</span>看到就跳過：有甜味</div>
+<div class="rule"><p><strong>給自己的規定：一眼覺得「有甜味」就跳過。不用再點進去看貼文、看介紹。</strong></p></div>
+<blockquote class="said"><p>「整體風格都不喜歡，有甜味。因為產品本身一眼就沒吸引我，所以貼文什麼的更不會看」</p><span class="qdate">5 月 8 日</span></blockquote>
+
+</div>
+<div class="principle"><div class="p-name"><span class="pn">原則 02</span>看到就跳過：花花綠綠、卡通圖案</div>
+<div class="rule"><p><strong>給自己的規定：花花綠綠、卡通圖案、色彩豐富，一律不進。</strong></p></div>
+<blockquote class="said"><p>「就是那種花花綠綠、卡通圖案、色彩豐富，穿得——我自己看的話會覺得好像穿得隨便了。」</p><span class="qdate">7 月 16 日</span></blockquote>
+
+</div>
+<div class="principle"><div class="p-name"><span class="pn">原則 03</span>不確定就不進</div>
+<div class="rule"><p><strong>給自己的規定：尺寸不穩定、交期說不準，不管衣服多好看都不進。</strong></p></div>
+<blockquote class="said"><p>「每一家尺寸都不一樣，就算同一家有時候偏大偏小，我覺得在開盲盒，然後也要等很久，我不喜歡不確定感。」</p><span class="qdate">5 月 7 日</span></blockquote>
+
+</div>
+<div class="principle"><div class="p-name"><span class="pn">原則 04</span>第一眼直覺</div>
+<div class="rule"><p><strong>給自己的規定：第一眼喜不喜歡就是答案，不需要理由。看久了才覺得還可以，那是猶豫，不是喜歡。</strong></p></div>
+<blockquote class="said"><p>「都沒有特別的理由，看到喜歡就買」</p><span class="qdate">6 月 8 日</span></blockquote>
+
+<blockquote class="said"><p>「會猶豫是因為看久了還不錯，但還是跟著第一眼的感受。不喜歡就不要勉強自己喜歡。一直看不上的都沒什麼特別理由，就是覺得很醜。」</p><span class="qdate">5 月 4 日</span></blockquote>
+
+</div>
+<div class="principle"><div class="p-name"><span class="pn">原則 05</span>放大成大人版</div>
+<div class="rule"><p><strong>給自己的規定：把這件衣服想成大人尺寸。自己不會想穿，就不進。</strong></p></div>
+<blockquote class="said"><p>「我提供如果這件衣服放大成大人版，自己也會想穿。」</p><span class="qdate">4 月 14 日</span></blockquote>
+
+<blockquote class="said"><p>「我只看它放大成大人版，我自己喜不喜歡、想不想穿的低彩度日系慵懶鬆弛感」</p><span class="qdate">5 月 3 日</span></blockquote>
+
+</div>
+<div class="principle"><div class="p-name"><span class="pn">原則 06</span>三個維度（顏色、實穿、心動）</div>
+<div class="rule"><p><strong>給自己的規定：三關都要過，只要有一關猶豫就不進。</strong></p></div>
+<ul class="plain"><li><strong>顏色</strong>：必須是咖啡色、奶茶色這一類。</li><li><strong>實穿度</strong>：必須是想穿就穿，不用考慮適不適合。</li><li><strong>心動指數</strong>：必須是第一眼就喜歡。</li></ul>
+<blockquote class="said"><p>「這個作業<br>顏色(咖啡色、奶茶色系)<br>實穿度(想穿就穿、不用覺得好像不適合)<br>心動指數（第一眼喜歡就是喜歡了）」</p><span class="qdate">6 月 8 日</span></blockquote>
+
+</div>
+<div class="principle"><div class="p-name"><span class="pn">原則 07</span>不撞衫</div>
+<div class="rule"><p><strong>給自己的規定：不撞衫是一定要做到的。市面上到處看得到、容易撞到的款，不進。</strong></p></div>
+<blockquote class="said"><p>「不撞衫是重點。」</p><span class="qdate">7 月 16 日</span></blockquote>
+
+</div>
+<div class="principle"><div class="p-name"><span class="pn">原則 08</span>乾淨看的是整體，不是顏色</div>
+<div class="rule"><p><strong>給自己的規定：不要用「顏色夠不夠素」來判斷乾淨。要看穿在身上整體給人的感覺。</strong></p></div>
+<blockquote class="said"><p>「我就覺得我小孩看起來至少是乾乾淨淨的。我說乾淨不是說衣服的顏色，是整體給人的感覺。」</p><span class="qdate">7 月 16 日</span></blockquote>
+
+</div>
+<div class="principle"><div class="p-name"><span class="pn">原則 09</span>好看只是基本</div>
+<div class="rule"><p><strong>給自己的規定：好看不能當成進貨的理由，那是基本。要進，還得同時簡單、而且有細節。</strong></p></div>
+<blockquote class="said"><p>「好看是基本，簡單又有細節是首選」</p><span class="qdate">5 月 3 日</span></blockquote>
+
+</div>
+<div class="principle"><div class="p-name"><span class="pn">原則 10</span>男童裝：中間那一段沒人做</div>
+<div class="rule"><p><strong>給自己的規定：男童裝的兩端都不缺，缺的是中間——有質感、但不必正式。</strong></p></div>
+<blockquote class="said"><p>「也不會說無聊，就是不是太可愛，就是太無聊。」</p><span class="qdate">7 月 16 日</span></blockquote>
+
+<blockquote class="said"><p>「重點是他們家就是可休閒可正式，有些襯衫最上面立領那顆扣子，可以另外選擇小配件——小領結、小蝴蝶結套上去，就會看起來很紳士。……這個紳士不會是那種一定要很正式的紳士，是一種有質感、但同時有那種氛圍在。」</p><span class="qdate">7 月 16 日</span></blockquote>
+
+</div>
+<h3 class="sub">之前的真實紀錄</h3>
+<p class="lead">5 月 4 日，五件看過但沒進的商品，逐件的理由：</p>
+<blockquote class="said"><p>「- 整套配色喜歡，水陸兩用，但褲子太花俏，需要思考（有猶豫）<br>- 嬰兒連身衣：沒為什麼就是覺得很醜<br>- 水陸兩用防水褲：旁邊的螢光條完全不能接受<br>- 條紋撞色上衣：就是覺得不好看，完全沒考慮<br>- 藍色拼接襯衫：很好看也寬鬆，但藍色太亮（有猶豫）」</p></blockquote>
+
+</section>
+<hr><section class="section" id="ch04">
+<div class="sec-num">04</div>
+<h2 class="sec-title">購買心理</h2>
+<div class="pull"><div class="pull-text">「第一眼直覺喜歡到一定程度時，可以跨越信任感和品牌知名度。」</div><div class="pull-date">2026 年 5 月 8 日</div></div>
+
+<h3 class="sub"><span class="step">入口：</span>第一眼決定要不要看下去</h3>
+<div class="remind"><p><strong>【給自己的提醒】圖片是唯一的入口。在圖片還沒吸引人之前，先不用花力氣雕琢文字。</strong></p></div>
+<p class="lead">5 月 7 日，關於自己怎麼逛帳號：</p>
+<blockquote class="said"><p>「我完全不看文字，我是直接看圖的人。」</p></blockquote>
+
+<blockquote class="said"><p>「如果是 IG，第一眼一定是整體給我的圖片感覺，那個吸引我了，我有興趣，我才可能去看他說什麼。一定不會是文字先吸引我。」</p></blockquote>
+
+<blockquote class="said"><p>「圖片吧，因為影片還要花時間停在那裡，不太會，圖片就很快。影片我可能看個開頭三秒就划走了。」</p></blockquote>
+
+<p class="lead">同一天，關於什麼會讓妳直接關掉：</p>
+<blockquote class="said"><p>「那種各種小東西，吊飾、娃娃那類，我幾乎都不會看的。還有現在很流行的那個什麼賽黑色 Hello Kitty，我對那種完全沒感覺。」</p></blockquote>
+
+<h3 class="sub"><span class="step">下單的推力：</span>喜歡跟買是兩件事</h3>
+<div class="remind"><p><strong>【給自己的提醒】客人需要重複曝光。貼文發一次沒人買很正常，不要怕同一件衣服重複發，她們可能只是還沒看到第三次。</strong></p></div>
+<p class="lead">5 月 8 日，妳把自己當成陌生客人觀察一輪之後：</p>
+<blockquote class="said"><p>「很簡單的第一眼就能打動我，那個第一眼就是我喜歡。那個商品不一定要有什麼亮點，就是很單純整張圖片就是吸引到我。<br>價格、理性（評估商品本身在我心裡的預算）、非剛需。<br>重複出現、剛好需要。第一眼直覺喜歡到一定程度時，可以跨越信任感和品牌知名度。」</p></blockquote>
+
+<p class="lead">同一天的兩個實例，都停在第三次：</p>
+<blockquote class="said"><p>「追蹤一陣子的團購，排版＋色調都很有質感。團購給我的印象都是商品很雜，但這個媽媽的不會。我剛好在找墨鏡（剛好需要），就看到她分享，她那段時間開團每天不斷發限時動態，我看到第三次我就買了。還順便問對方有沒有賣防蚊液（剛好需要）。」</p></blockquote>
+
+<blockquote class="said"><p>「去日本那雙涼鞋，一眼就超喜歡，就是大拇指的金屬扣。第一次沒買是因為快2000覺得有點高，逛街又看到第二次還是很喜歡，第三次再看到我就買了。」</p></blockquote>
+
+<p class="lead">被問到最後推妳下單的是什麼：</p>
+<blockquote class="said"><p>「都出國了。而且買個東西那麼有緣，這麼多雙我就看上它，不買對不起自己。」</p></blockquote>
+
+<p class="lead">喜歡不等於要買，這一條也是妳自己劃的：</p>
+<blockquote class="said"><p>「第一眼有吸引，但點進去看又覺得還好，鞋子的橘色不行。最近很容易被亮螢光色吸引，我在想應該是審美疲勞讓我想嘗試新的東西，之前也有過，但最後都還是穿平常最喜歡的樣子，所以現在喜歡歸喜歡，還是會冷靜一下，因為跟平常穿的風格不同。」</p></blockquote>
+
+<h3 class="sub"><span class="step">剎車：</span>什麼會讓妳轉身</h3>
+<p class="lead">5 月 6 日，關於被推銷：</p>
+<blockquote class="said"><p>「對我來說情緒價值是對方猶豫不決的時候，還要一直跟他說這有多好、不買會後悔，或是表現得我也很有興趣讓對方產生購買慾，或是還要問我哪一個好。都很煩。可是客人問問題我覺得是很正常，我不會覺得是情緒價值。」</p></blockquote>
+
+<blockquote class="said"><p>「不會問太多，要買就直接買了。」</p></blockquote>
+
+<p class="lead">4 月 29 日，關於為了買而買：</p>
+<blockquote class="said"><p>「在網頁前猶豫了好久，<br>為了買而買的購物還挺焦慮。</p><p>清楚知道自己要什麼，不勉強、不將就的狀態，雖然有點寂寞，但心裡很踏實。」</p></blockquote>
+
+</section>
+<hr><section class="section" id="ch05">
+<div class="sec-num">05</div>
+<h2 class="sec-title">我在服務另外一個我</h2>
+<div class="pull"><div class="pull-text">「因為我的受眾就是我自己。我怎麼選，他們就怎麼買。」</div><div class="pull-date">2026 年 5 月 4 日</div></div>
+
+<h3 class="sub"><span class="step">起點：</span>受眾就是妳自己</h3>
+<p class="lead">5 月 4 日，被問到「妳的受眾跟妳買衣服的方式會相似嗎」：</p>
+<blockquote class="said"><p>「相似<br>因為我的受眾就是我自己<br>我怎麼選，他們就怎麼買<br>大概就是在服務另外一個我」</p></blockquote>
+
+<p class="lead">在那之前，4 月 12 日的品牌立場作業裡，妳已經寫過她是誰：</p>
+<blockquote class="said"><p>「受眾是誰：跟我一樣，生活節奏很快，耐心很有限。<br>可能是職業媽媽，或是被小孩折磨到體力耗盡的全職媽媽。<br>她們的狀態是很愛漂亮，但真的沒體力再去想太多，想活得輕鬆一點、自私一點，但又捨不得放棄漂亮，跟我頻率很近的媽媽們。」</p></blockquote>
+
+<p class="lead">以及妳希望她拿到衣服的那一刻是什麼樣子：</p>
+<blockquote class="said"><p>「某天隨手幫小孩套上跟我買的衣服，在某個生活片段，手機一拿起來拍，突然心裡一驚：「喔～～今天穿這件怎麼隨便拍都這麼漂亮！」不用刻意營造的，是當下心裡突然冒出來的真實感受，讓媽媽在那一刻覺得：「今天心情好像不錯。」」</p></blockquote>
+
+<h3 class="sub"><span class="step">成形：</span>從「跟我一樣的人」到「喜歡我這個人」</h3>
+<p class="lead">隔天（5 月 5 日），同一個問題再問一次，妳的答案往前走了一步：</p>
+<blockquote class="said"><p>「跟我一樣很在乎面子的人<br>跟我一樣在乎生活細節的人<br>跟我一樣低調，但是會默默觀察的人<br>他們喜歡我平常分享的感覺<br>喜歡我喜歡的東西、喜歡的細節、喜歡我的說話方式、喜歡我這個人」</p></blockquote>
+
+<h3 class="sub"><span class="step">現實：</span>實際下單的人長什麼樣</h3>
+<p>7 月 23 日，那個月最大到 120，最小 100——下單客人的尺寸集中在這個區間。</p>
+<p class="lead">同一段時間，多次有大人來問有沒有賣給大人的。妳自己的解釋是：</p>
+<blockquote class="said"><p>「都差不多。因為他們之前問的其實也都是小孩子的衣服，只是剛好他們以為是大人的。就是小女生的那個衣服，他們以為是大人的，想買來自己穿。」</p></blockquote>
+
+<p class="lead">妳自己 157 公分，童裝 150 穿起來：</p>
+<blockquote class="said"><p>「那個格紋褲就是童裝啊，然後我穿上去也不會很緊，就是剛剛好。但是它可能就沒有小女生穿的那種落地感覺。」</p></blockquote>
+
+<h3 class="sub">確認專注的方向：2026 年 8 月 4 日</h3>
+<blockquote class="said"><p>「老師，感謝你的建議。<br>我想了想，我覺得『155cm 以下的窄身女孩也能一起穿』這個定位太限制了。我不想把它當成『主要定位』。</p><p>我還是想專注於『父母客群』，把「小個子女性」當成一個有趣的額外故事就好。</p><p>所以我的簡介改成：</p><p>我選我也想穿的，你剛好也喜歡。</p><p>不用疊穿、不用複雜搭配<br>一件就很有講究的日系大人感童裝</p><p>可以嗎？」</p></blockquote>
+
+</section>
+<hr><section class="section" id="ch06">
+<div class="sec-num">06</div>
+<h2 class="sec-title">我不做什麼</h2>
+<h3 class="sub"><span class="step">對客人：</span>2026 年 5 月 20 日，主動退單</h3>
+<p class="lead">有客人下了單，但那個月的預購已經截止、進口完成。妳沒有幫她個別送單，也沒有拖著讓她等：</p>
+<blockquote class="said"><p>「哈囉媽媽好 🥰 謝謝妳下單！因為目前日本那邊是集體成單結帳的方式，而這個月的預購剛好都已經截止並完成進口了。現在幫您個別送單，會因為沒達到日本廠商的起批量而無法出貨，也擔心讓妳等太久（這是我自己很不喜歡的狀況）。所以這次可能要先幫妳取消訂單並退款，真的很抱歉！之後如果再次開團，我會第一時間在限時動態通知大家，非常謝謝您的體諒 〰️」</p></blockquote>
+
+<p class="lead">被問到是不是不想做這個客人：</p>
+<blockquote class="said"><p>「不想湊單了」</p></blockquote>
+
+<h3 class="sub"><span class="step">對市場：</span>不做低價</h3>
+<p class="lead">7 月 30 日，被問到為什麼不追求低價：</p>
+<blockquote class="said"><p>「這樣很廉價的感覺</p><p>要低永遠有人比你低</p><p>吸引的客人品質也不好（我自由覺得啦😂），當然也會有好的」</p></blockquote>
+
+<blockquote class="said"><p>「而且我這是小眾品牌。<br>雖然也有人再賣<br>但比起大多數人賣的大眾款式少很多很多很多</p><p>而且我呈現的方式不同（IG多以reel為主<br>自己小孩實穿<br>版面有自己的風格</p><p>選品不多，但我沒我呈現我覺得都挺好🤣</p><p>主要是風格很少見，自己身為媽媽找衣服，風格真的是很難得的」</p></blockquote>
+
+<p class="lead">兩天前妳已經先表過態：</p>
+<blockquote class="said"><p>「第二個比低價是我最不想做、也最不喜歡」</p></blockquote>
+
+<h3 class="sub"><span class="step">對流量：</span>不為曝光改變呈現方式</h3>
+<p class="lead">8 月 6 日：</p>
+<blockquote class="said"><p>「就是我最近想拍那個小配件，但因為我很喜歡那個呈現方式，所以想說，可是我也不想為了曝光而改變自己喜歡的呈現方式。」</p></blockquote>
+
+<p class="lead">同一場：</p>
+<blockquote class="said"><p>「就是真的更放下，也不會太糾結我要怎麼發，就是我不想配文字的時候丟照片，去刷曝光，不一定要打字，大概就是這樣，非常隨性。」</p></blockquote>
+
+<h3 class="sub"><span class="step">對供貨：</span>不囤現貨、不賣不確定的東西</h3>
+<p class="lead">3 月 16 日，關於不囤現貨：</p>
+<blockquote class="said"><p>「我覺得台灣很潮濕，這是我突然想到的</p><p>我自己也不喜歡等待預購</p><p>但因為台灣真的太潮濕了！我也沒有倉庫可以塞貨，怕沒保存好會有味道😖</p><p>更喜歡衣服從日本廠商那邊出貨、狀態最好的時候，直接送到妳手上。<br>「新鮮、乾淨、沒在台灣受潮過」，是很棒的等待價值。」</p></blockquote>
+
+<p class="lead">三天後，妳把它寫成正式的客服講法：</p>
+<blockquote class="said"><p>「您好！我的經營方式以預購為主唷～為了不讓衣服在台灣潮濕環境待太久，我堅持不囤現貨。這樣能確保每位媽咪收到的衣服，都是日本原廠出來、最乾淨且沒吸過濕氣的狀態。」</p></blockquote>
+
+<p class="lead">5 月 7 日，關於為什麼放掉韓國：</p>
+<blockquote class="said"><p>「一開始兩個都有做，韓國和日本都有，但後來韓國那邊讓我不喜歡的是尺寸問題——他就給你 S、M、L，然後就沒了，而且每一家尺寸都不一樣，就算同一家有時候偏大偏小，我覺得在開盲盒，然後也要等很久，我不喜歡不確定感。日本那邊就會給很細的尺寸，比較安心。」</p></blockquote>
+
+<h3 class="sub"><span class="step">對自己：</span>不強迫小孩配合</h3>
+<p class="lead">6 月 25 日：</p>
+<blockquote class="said"><p>「最近阿程開始有點不想讓我拍照了。以前叫他去樓下拍帥帥的，他很開心，自己也會在那邊等我拍；現在可能拍個幾張就不行了，我也不想強迫他。」</p></blockquote>
+
+<p class="lead">被問到有沒有想過用什麼交換，比如拍一次就買冰棒：</p>
+<blockquote class="said"><p>「他現在還沒到可以被這樣收買的年紀，就是不要就不要。」</p></blockquote>
+
+</section>
+<hr><section class="section" id="ch07">
+<div class="sec-num">07</div>
+<h2 class="sec-title">我說話的樣子</h2>
+<div class="pull"><div class="pull-text">「在外面，衣服幫我翻譯我的精神狀態，但在家裡，我也只是跟著小孩一起發瘋的瘋子。」</div><div class="pull-date">2026 年 6 月 11 日</div></div>
+
+<h3 class="sub"><span class="step">拆：</span>不是欣賞，是解讀</h3>
+<p class="lead">5 月 21 日，關於看到大饅的四宮格限時動態的第一反應：</p>
+<blockquote class="said"><p>「我會寫那個他的限時動態的四宮格，是因為我那時候一看到，當下第一個反應就是先看他是怎麼排的。我不是去欣賞他的那個房間，反而第一瞬間就是先去看他是怎麼放的——因為那整張真的很好看，然後他分了四宮格。我不是先欣賞他的圖，我只是先看他的排法。」</p></blockquote>
+
+<h3 class="sub"><span class="step">試：</span>三位創作者，各拿走一件事</h3>
+<p>5 月 11 日到 6 月 26 日，妳依序研究了大饅、Moe Kanda、老辣妹。</p>
+<p class="lead">從大饅拆到的：</p>
+<blockquote class="said"><p>「光看就好喜歡，是她的品味。被她的品味吸引，不是被衣服吸引。」</p></blockquote>
+
+<blockquote class="said"><p>「完全不講商品卻都是商品。」</p></blockquote>
+
+<blockquote class="said"><p>「想學她的慵懶。這種舒服會讓人不知覺卸下防備，自然到沒有商業感。」</p></blockquote>
+
+<p class="lead">從老辣妹拆到的：</p>
+<blockquote class="said"><p>「以個人真實感受為出發點，不廢話，只挑自己有感覺的部分分享」</p></blockquote>
+
+<blockquote class="said"><p>「有點像老辣妹的那種思考方式，就是取一個重點，不是每樣都要看。」</p></blockquote>
+
+<p class="lead">6 月 15 日，三個人一起講：</p>
+<blockquote class="said"><p>「都沒有單獨更像哪一位。喜歡大饅的慵懶、喜歡老辣妹只分享自己有感覺的部分、喜歡日本媽媽溫柔知性的語氣。」</p></blockquote>
+
+<p class="lead">同一段時間，妳自己歸納出這套拆法怎麼用：</p>
+<blockquote class="said"><p>「我覺得可以。一開始不知道要怎麼抓特色，但到後來越來越容易——也不一定是『客觀的特色』，而是我自己最喜歡的那個點，我就把那個當成那個創作者的特色。」</p></blockquote>
+
+<p class="lead">7 月 2 日，三位的重量分出來了：</p>
+<blockquote class="said"><p>「寫起來最自然的是大饅，最費力的是老辣妹。</p><p>大饅最自然是因為生活感的流水帳也最貼近我日常的說話方式。</p><p>老辣妹是因為會需要想一下子，去想怎麼把原本看似普通的地方轉為特色或包裝，這對我來說是需要花力氣的。</p><p>我還是不知道我自己是什麼視角。我只知道我似乎放下原本要刻意去經營的樣子！？」</p></blockquote>
+
+<h3 class="sub"><span class="step">留：</span>最後留下來的是自己的</h3>
+<p class="lead">5 月 13 日，研究大饅的那一週，妳寫下自己的版本：</p>
+<blockquote class="said"><p>「她把生活普通的小事都過的很浪漫。我把育兒瑣事透過文字紀錄，不管開心還是生氣。」</p></blockquote>
+
+<h3 class="sub">妳自己造的說法</h3>
+<div class="remind"><p><strong>【給自己的提醒】這些是別人抄不走的品牌專屬詞彙。以後發文不知道怎麼下筆或下標題時，直接從這張表裡拿。</strong></p></div>
+<div class="tw"><table><thead><tr><th scope="col">說法</th><th scope="col">第一次出現</th></tr></thead><tbody><tr><td>媽媽先爽，全家就爽</td><td>2026 年 4 月 12 日</td></tr><tr><td>自帶小型電風扇的洋裝</td><td>2026 年 4 月 3 日</td></tr><tr><td>視覺淨土</td><td>2026 年 4 月 14 日</td></tr><tr><td>不勉強、不將就</td><td>2026 年 4 月 29 日</td></tr><tr><td>大人感</td><td>2026 年 5 月 26 日</td></tr><tr><td>衣服幫我翻譯我的精神狀態</td><td>2026 年 6 月 11 日</td></tr><tr><td>絕版時光／時髦的回憶錄</td><td>2026 年 6 月 25 日</td></tr></tbody></table></div>
+
+<blockquote class="said"><p>「小孩衣服無法再穿的那一刻，那件衣服就封存了和小孩的絕版時光，最後成為相簿裡的時髦的回憶錄。」</p><span class="qdate">6 月 25 日</span></blockquote>
+
+</section>
+<hr><section class="section" id="ch08">
+<div class="sec-num">08</div>
+<h2 class="sec-title">我寫東西的規律</h2>
+<div class="pull"><div class="pull-text">「透過文字販賣生活視角，而非商品本身。」</div><div class="pull-date">2026 年 6 月 16 日</div></div>
+
+<h3 class="sub"><span class="step">起點：</span>十篇裡有九篇不在賣童裝</h3>
+<p class="lead">6 月 29 日，把妳自己交出來的十篇表現最好的文章攤開排：</p>
+<div class="tw"><table><thead><tr><th scope="col">文章標題</th></tr></thead><tbody><tr><td>為什麼出月中不建議買50碼</td></tr><tr><td>把小孩穿衣服看成是「生活中的耳濡目染」</td></tr><tr><td>審美養成是最值得投資的事情</td></tr><tr><td>以前總覺得表現得很亮眼、很會社交才叫有魅力</td></tr><tr><td>你們有沒有發現，那些活得最自由的人社群都發得很少？</td></tr><tr><td>旅遊的最高境界：</td></tr><tr><td>我發現，我真的越來越喜歡自己待著～</td></tr><tr><td>如果你開始拒絕無意義的社交</td></tr><tr><td>朋友覺得我好像不是來賣東西的，更像是在找正職工作以外的成就感</td></tr><tr><td>到底要怎麼有勇氣創業？</td></tr></tbody></table></div>
+
+<p>十篇裡，只有第一篇在講童裝。</p>
+<div class="remind"><p><strong>【給自己的提醒】不談童裝的那幾篇不是離題，那是妳最有人看的部分。要發商品的時候，先想清楚這一篇的生活觀點是什麼。</strong></p></div>
+<h3 class="sub"><span class="step">規律：</span>四個主題，一個比例</h3>
+<p class="lead">從這十篇分出來的四個主題與比例：</p>
+<div class="tw"><table><thead><tr><th scope="col">主題</th><th scope="col">比例</th><th scope="col">內容</th></tr></thead><tbody><tr><td>身份哲學</td><td>50%</td><td>自由、獨處、不解釋自己</td></tr><tr><td>審美觀</td><td>25%</td><td>審美怎麼練、什麼叫穿起來「對」</td></tr><tr><td>選品背後</td><td>15%</td><td>選品的具體標準</td></tr><tr><td>創業身份</td><td>10%</td><td>誠實的自我揭露</td></tr></tbody></table></div>
+
+<div class="remind"><p><strong>【給自己的提醒】卡住不知道要發什麼的時候，翻回上一篇，看它落在哪一柱，這次換一柱寫。</strong></p></div>
+<p>目前最少的是「選品背後」——讀者知道妳有眼光，還不太知道妳挑東西的標準是什麼。</p>
+<h3 class="sub"><span class="step">界線：</span>不寫有推銷感的東西</h3>
+<p class="lead">7 月 28 日，妳看完一輪同業之後：</p>
+<blockquote class="said"><p>「喜歡居心地的文字風格，有我喜歡的慵懶感，雖然每篇都有商品且文字也不短，但沒有推銷感，讀起來會默默看完。整體選品風格不是我第一眼就會喜歡的，而且主打是小隻女，因為我不算是小隻女，所以今天我是路人我會直接滑掉」</p></blockquote>
+
+<blockquote class="said"><p>「童裝目前都沒有找到喜歡的，太多都是差不多類型：1.配好整套的影片 2.不然就是第一眼吸引我停頓的都是小女生的，男生真的很少 3.風格大同小異，很多也要+社群，廠商照居多 4.文字風格全都圍繞在衣服，推銷感太重」</p></blockquote>
+
+<div class="remind"><p><strong>【給自己的提醒】「沒有推銷感」是妳文字的護城河。即使發商品，也要維持這份慵懶，不用勉強自己去出擊或尬聊。</strong></p></div>
+<p class="lead">7 月 23 日，關於怎麼邀請讀者：</p>
+<blockquote class="said"><p>「不刻意寫「喜歡的留言我私訊妳」讓我比較有社交壓力的詞</p><p>就學她把IG帳號、連結或購買資訊當作入口（一樣都會附照片或影片）</p><p>這樣看的人喜歡或需要一眼就知道去哪裡，我也不需要勉強自己去出擊或尬聊，能保持最舒服的佛系分享狀態。」</p></blockquote>
+
+<p class="lead">一週後（7 月 31 日），妳自己換了寫法：</p>
+<blockquote class="said"><p>「如果你們也喜歡幫寶貝打扮成大人感，歡迎私訊跟我交流喔～」</p></blockquote>
+
+<h3 class="sub"><span class="step">資產：</span>妳的用字本身</h3>
+<p class="lead">7 月 25 日那篇三人社交的短文：</p>
+<blockquote class="said"><p>「在社交這件事上，我發現自己有點怪癖。</p><p>比起兩個人出門，我真的更喜歡自己一個人、或乾脆三個人。</p><p>兩個人出門不管做什麼都必須一直回話、互相配合，莫名的很有壓力。<br>而三個人我就算突然想放空不講話，也有其他人頂著，又還能享受聚會的氛圍。</p><p>反正我的社交雷達就是沒辦法接受一對一的扣打。</p><p>有時候想想覺得自己真的是個怪人，很好奇社群上也有人跟我一樣嗎？」</p></blockquote>
+
+<p>「社交雷達」「扣打」「怪人」——這三個詞在別人的文案裡找不到。</p>
+</section>
+<hr><section class="section" id="ch09">
+<div class="sec-num">09</div>
+<h2 class="sec-title">這門生意怎麼運作</h2>
+<div class="pull"><div class="pull-text">「我已經是賣的超級無敵便宜，所以我還可以有拉高的空間。」</div><div class="pull-date">2026 年 7 月 30 日</div></div>
+
+<h3 class="sub"><span class="step">成本：</span>簽約跟單次叫貨差在哪</h3>
+<p class="lead">7 月 30 日，妳把兩種進貨方式的差別整段講清楚：</p>
+<blockquote class="said"><p>「有簽約的基本上就是原價的半價。」</p></blockquote>
+
+<blockquote class="said"><p>「然後那個單次叫貨的選擇性也比較多，因為我不是說就是我們這邊，它有時候會上上下下，就是貨源不穩定；可是那個單次叫貨就是該有的都會有，這樣。」</p></blockquote>
+
+<blockquote class="said"><p>「對，所以我覺得就是少一點我覺得沒有關係，至少我不用囤貨、我也不用有那麼大的壓力，就是而且貨源又比較多。而且我如果——那我就是這個合約裡面，我可以自己去買我自己的衣服用半價。」</p></blockquote>
+
+<p class="lead">同一段的結論，也是妳自己算出來的：</p>
+<blockquote class="said"><p>「所以就是其實我去看別人賣這一家，我已經是賣的超級無敵便宜，所以我還可以有拉高的空間」</p></blockquote>
+
+<div class="remind"><p><strong>【給自己的提醒】價格已經有往上調的空間。這是妳自己算出來的，不用等別人同意。</strong></p></div>
+<h3 class="sub"><span class="step">節奏：</span>每月 8 號，不夠就跳過</h3>
+<p>6 月 4 日定下來的機制：每月 8 號固定開單，廠商最低起訂 8 件，跟單不足就跳過那一輪，不主動催單。</p>
+<p class="lead">隔天妳把它放上自介：</p>
+<blockquote class="said"><p>「啊 哈哈。我已經把<br>每月8號收單日<br>打在自介了」</p></blockquote>
+
+<div class="remind"><p><strong>【給自己的提醒】不夠就跳過，不用湊。固定的日子本身就是在替妳擋掉每次被問就有壓力的狀況。</strong></p></div>
+<h3 class="sub"><span class="step">卡點：</span>斷貨是結構問題，不是運氣</h3>
+<p>格子褲那款一直不定期斷貨，同一位有興趣的客人因此錯過兩次。</p>
+<p>原因是三件事疊在一起：大童 150 尺寸本來就稀少、廠商最低訂購 8 件、固定收單日跟補貨時間常常對不上。</p>
+<p class="lead">關於推廣次數，妳自己的講法：</p>
+<blockquote class="said"><p>「哦就只有推一次，因為那時候沒有沒有想，我都是覺得因為我自己就覺得我推過了，我就沒有再推。」</p></blockquote>
+
+<h3 class="sub"><span class="step">現場規則：</span>商品照怎麼放</h3>
+<p class="lead">7 月 30 日：</p>
+<blockquote class="said"><p>「我自己看有些人是放個三四張，但好像不會放超過五張。我自己也會就頂多看前面幾張而已啊，如果我是路人的話」</p></blockquote>
+
+<blockquote class="said"><p>「但是我就是放廠商照，用意就是家看我穿的真的就是照片裡的衣服這樣子。」</p></blockquote>
+
+<h3 class="sub"><span class="step">結帳：</span>不要在買之前設關卡</h3>
+<p class="lead">7 月 23 日與 7 月 30 日，妳講的是自己當客人的反應：</p>
+<blockquote class="said"><p>「我也不喜歡，我就覺得我要就要我還要去刷個社群，這個光是這個步驟我就直接淡掉，我就不想買了。」</p></blockquote>
+
+<blockquote class="said"><p>「如果我真的很喜歡這個，我就會加；但是如果就只是好奇想看看，那個慾望沒有大到可以讓我加一個社群」</p></blockquote>
+
+<h3 class="sub">還在跑的兩條線</h3>
+<p class="lead">7 月 24 日，妳自己找到一個不用簽約的日本 B2B 平台：</p>
+<blockquote class="said"><p>「訂購會比較彈性，但利潤會變低，但我覺得沒關係」</p></blockquote>
+
+<blockquote class="said"><p>「今天突然想試試看女裝😂」</p></blockquote>
+
+<blockquote class="said"><p>「後來找到，天啊～～～～裡面還有我自己很愛的日本品牌。價錢跟日本價格一樣。我今天先買自己一件跟我選品一件來測試。測到貨時間，看+運費整個成本」</p></blockquote>
+
+<p>這兩條到 8 月都還沒跑完一個完整的進貨週期，還在測。</p>
+</section>
+<hr><section class="section" id="ch10">
+<div class="sec-num">10</div>
+<h2 class="sec-title">別人怎麼看見我</h2>
+<h3 class="sub">五次，別人先講出來的</h3>
+<p class="lead"><strong>2026 年 5 月 13 日</strong>——一位從 Threads 留言認識、互相追蹤一陣子的媽媽下單：</p>
+<blockquote class="said"><p>「而且有一個從threads留言來的媽媽(她自己有經營服飾跟民宿，也是很有質感）</p><p>我們互相追蹤一陣子了</p><p>我今天跟我買衣服了<br>2件+3個配件😍</p><p>他說她真的很喜歡我選的衣服，只是因為他小孩最近尺寸剛穩定（剛滿1歲的妹妹），穩定就來找我了，他說在海選夏天跟春天的衣服，她說比起韓國也比較喜歡日本的衣服（品質跟風格比較喜歡）」</p></blockquote>
+
+<p class="lead"><strong>2026 年 5 月 26 日</strong>——大嫂：</p>
+<blockquote class="said"><p>「連我大嫂都以為那個針織套裝是大人的🤣🤣🤣」<br>「想跟我買」</p></blockquote>
+
+<p class="lead"><strong>2026 年 6 月 5 日</strong>——一位服飾店闆娘：</p>
+<blockquote class="said"><p>「那天跟我很多的服飾店闆娘</p><p>昨天發完標記我</p><p>直接幫我帶來了6個粉絲</p><p>她好厲害」</p></blockquote>
+
+<p class="lead"><strong>2026 年 6 月 11 日</strong>——親子館一位不認識的媽媽：</p>
+<blockquote class="said"><p>「妳生男生怎麼還能保持得這麼優雅啊？」</p></blockquote>
+
+<p class="lead"><strong>2026 年 7 月 23 日</strong>——妳自己去翻出來的四則客人對話：</p>
+<blockquote class="said"><p>「1.大嫂看到照片就直接問價錢，我直覺想說姪女還太小不能穿，所以直接回覆她最小號，結果大嫂以為是大人的</p><p>2.第二位之前跟我購買過媽媽款那件連身褲，買過別家童裝 T-shirt，結果肩膀圍脖那邊還是會卡卡的</p><p>3.第三位媽媽看我穿太好看，直接誤會是大人的，還反過來問我：「請問會有小孩款嗎？」</p><p>4.KiKi路人點進來就問 M-L 號，對話後得知是童裝。」</p></blockquote>
+
+<h3 class="sub">共同點是妳自己看出來的</h3>
+<blockquote class="said"><p>「她們共同點都是看圖片第一眼就被吸引，喜歡這個品牌的「大人感」」</p></blockquote>
+
+<p class="lead">其中一位並沒有追蹤妳：</p>
+<blockquote class="said"><p>「沒有，因為他沒有追蹤我。他可能不知道，是推廣推到，可能就來問了。因為可能知道我是童裝，就沒有特別追蹤。」</p></blockquote>
+
+</section>
+<hr><section class="section" id="ch接下來">
+<h2 class="sec-title">接下來</h2>
+<p><strong>一、把數字留下來。</strong></p>
+<p>這七個月的進貨成本、實際賣出的件數，目前幾乎沒有紀錄。上面每一條原則都是從妳自己的判斷推出來的，不是從數字推出來的。開始記，下一份這樣的文件才會有第二種證據。</p>
+<p><strong>二、方向在 8 月 4 日已經定了。</strong></p>
+<p>專注父母客群，小個子女性留作額外的故事。接下來是照這個方向執行，不用再重新想一次。</p>
+<p><strong>三、兩條還沒收斂的線。</strong></p>
+<p>7 月 24 日開始的女裝測試，和 8 月 12 日談到的男童裝，都還在觀察階段。這兩條現在不需要急著寫進定位。</p>
+</section>
+</main>
+
+<div class="footer">
+  c.bobo × 這就是品牌　·　2026 年 8 月
+</div>
+
+</div>
+</body>
+</html>
